@@ -1,54 +1,57 @@
-# Omain journal replication materials
+# Omain executable benchmark and replay data · v2.0.0
 
-This supplement accompanies *Omain: A Unified Framework for Compiler-Guided Binary Decompilation and Hardware-Adaptive Neural Code Analysis*. The project snapshot used for the archived binaries, native analyzer and plotting script is `e8c72bdc128b03004a80e013ae3dda98d6044a39`. SHA256SUMS identifies every file in the supplement. The two replay reports are new observations.
+Download **omain-reviewer-materials.zip** from the repository, extract it with an archive tool that preserves Unix permissions (e.g. unzip), then open reviewer_package/. The two figures are generated from the JSON execution records inside the ZIP. The numbered tables and figures of the earlier manuscript use the historical study design. Cite v1.0.0 for that deposit and v2.0.0 for this expanded replay.
 
-## Which files support each claim?
+## What was tested
 
-| Manuscript result | Evidence and scope |
-|---|---|
-| Table 2, representation footprint | The plotting script in tools contains the five original aggregate rows. Original counting rules and per-function measurement files could not be recovered. |
-| Table 3, token footprint | Published summaries only. Tokenizer revision and token-level observations are unavailable. |
-| Table 4, five-program acceptance | originals/ contains two executable variants of each named program. The historical table does not identify a variant by hash. runs/fibonacci and runs/calculator contain saved C, C++ and Python candidates and their one-attempt acceptance reports. These files establish partial provenance. The historical verification logs for the other three rows were not identified. |
-| Table 5, retrieval | The 1k/10k/50k fragment lists, queries, baseline runs and per-query timings were not identified. |
-| Tables 6–7, throughput and VRAM | runs/grade documents one separate RTX 4070 run with a local Qwen2.5-3B-Instruct model. Historical per-trial logs for the tabulated hardware/model comparisons were not identified. |
-| Table 8, Juliet | The paper names CWE-121, CWE-190 and CWE-416. Exact case IDs, suite revision, split, predictions and confusion counts were not identified. The public suite alone cannot reproduce this table. [NIST SARD](https://samate.nist.gov/SARD/) |
+The native analyzer reads each ELF binary and records the instruction count for each function it classifies as user code. The fixture runner then executes the binary. Every case stores stdin, the independent expected stdout and exit status, and the observed stdout, stderr and exit status. A pass requires all three observations to match, including empty stderr.
 
-## Executables and generated datasets
+The release has ten original executables (two variants each of Fibonacci, Bubble Sort, Calculator, Prime Checker and String Reverse) and ten builds of five extension programs. All are Linux x86-64 ELF executables despite the .exe suffix. Original build flags and source are unavailable for the ten legacy files. They print built-in examples and receive empty stdin. Their fixed fixture outputs describe the behavior observed in the earlier deposit.
 
-All ten files in originals/ are Linux x86-64 ELF executables with an .exe suffix. Five carry an _O0 filename. The original C sources, exact flags and historical build commands for those ten files were not located. The saved candidate sources are decompiler outputs.
-
-| Folder | Input linkage and provenance | Dataset |
+| Extension | Generated test domain | Independent Python reference |
 |---|---|---|
-| runs/fibonacci | job_01ad7a51/input_binary.exe matches originals/fibonacci.exe byte for byte | Two saved instruction records |
-| runs/calculator | job_ae62f34e/input_binary.exe matches originals/calculator_O0.exe byte for byte | Two saved instruction records |
-| runs/grade | job_70349842/input/grade_analyzer matches the bundled grade_analyzer binary. grade_analyzer.c is the demo source, lifted.c and the CPP/Python files are generated outputs. grading_policy.pdf is the demo knowledge input. | training_dataset.jsonl is the saved 95-record training file. validation_report.json records 97 candidates, two removals, and 51 grounded, six code and 38 knowledge records. training_report.json records the configuration, 36 steps and training observations. |
+| gcd | Two unsigned integers | math.gcd |
+| run_count | One line of characters including spaces | Count contiguous groups with itertools.groupby |
+| palindrome | Mirrored strings and randomly drawn strings | Compare the string to its reversal |
+| bit_count | Unsigned 32-bit integers | int.bit_count |
+| minmax | Nonempty lists of signed integers | min and max |
 
-Each JSONL line contains an instruction, input and generated target output. The grade records carry a source category. The two smaller files carry source_binary and language fields. These are generated examples with possible errors. There is no established held-out split for this deposit. The grade reports replace local filesystem prefixes with markers. Sources, dataset rows and binaries are preserved as recovered. The package contains selected traceable runs and omits model weights.
+Each extension is built from its included C source at -O0 and -O2. Both variants receive identical cases. The default seed is 20261204 with 24 generated inputs per extension. The released run recorded 240 generated executions plus 44 fixed checks, with 284/284 fixture passes. These include repeated executions of the same inputs across optimization levels. They test the original programs and Omain's native analyzer. Source generation was not run on the extension programs.
 
-## Replay
+The independent candidate replay compiles six archived C/C++ reconstructions and parses three Python reconstructions. It executes each candidate and its matched original on identical inputs. All 18 comparisons are retained: eight matched, ten differed on stdout, stderr or exit status. Generated inputs for the extensions are separate from those archived candidate cases.
 
-Use Linux x86-64 with glibc, GCC/G++, GNU binutils, coreutils and Python 3.10 or later. From this directory run:
+## Directory and file guide
+
+| Path inside the ZIP | Contents and use |
+|---|---|
+| originals/ | Ten historical test binaries, preserving their original bytes. |
+| extension/src/ | The five small C programs. Inspect or edit these before rebuilding. |
+| extension/bin/ | Executables built from those sources and shipped with this run. verify.py rebuilds them. |
+| runs/fibonacci/ | Saved lifts, verification report and two generated instruction records from job_01ad7a51, linked to originals/fibonacci.exe. |
+| runs/calculator/ | Saved lifts, verification report and two generated instruction records from job_ae62f34e, linked to originals/calculator_O0.exe. |
+| runs/grade/ | Grade Analyzer executable and demo C source, three archived lifts, four inputs, 95 generated training records, validation and training reports from job_70349842, and a transcription of the demonstration grading policy with local paths removed. lifted.c is the recovered C; grade_analyzer.c is the demo source. |
+| tools/ | Omain native analyzer and the plotting script used for this release. |
+| figures/ | Plots of per-binary user-code instruction counts and per-program candidate agreement. |
+| cases.json | Fixed regression fixtures, including edge cases and invalid input. Each entry is [stdin, expected stdout, expected exit code]. |
+| verify.py and replay.json | Build and execute the fixtures. The report includes seed, compiler flags, source/binary hashes, tool versions, instruction counts and per-execution observations. |
+| verify_lifts.py and lift_replay.json | Replay archived translations. Each row contains the original and candidate observations and the exact-match verdict. Local traceback paths are normalized. |
+| SHA256SUMS | Checksums of the distributed contents, excluding the manifest itself. |
+
+## Reproduce
+
+Use Linux x86-64 with glibc, Python 3.10+, gcc, g++, GNU binutils, coreutils and Matplotlib. The release records the exact execution environment in replay.json. From the extracted reviewer_package directory:
 
 ```sh
 sha256sum -c SHA256SUMS
-python3 verify.py > /tmp/omain-fixtures.json
-python3 verify_lifts.py > /tmp/omain-lifts.json
+python3 verify.py > replay.new.json && mv replay.new.json replay.json
+python3 verify_lifts.py > lift_replay.new.json && mv lift_replay.new.json lift_replay.json
+python3 tools/generate_phase1_ieee_graphs.py
 ```
 
-verify.py runs Omain's native analyzer on each binary, checks that it recovered main, then compares stdout, stderr and exit code against cases.json. Each case contains stdin, expected stdout and expected exit status. replay.json records 26 passing executions (ten archived binaries with fixed inputs and 16 cases across four extension builds). The sorted-array output includes a trailing space. The original programs use built-in examples.
+Use a working copy: rerunning replaces the extension binaries, and the recorded snapshot checksums apply before regeneration. To explore different inputs run `python3 verify.py --seed 27 --samples 100 > another-run.json`. To plot that run, use it as replay.json in the working copy. The same seed reproduces the specified input stream in the release environment. Changing source, compiler or platform can change instructions, binary hashes, diagnostics or behavior. Missing tools or unsuccessful builds stop the replay. A candidate mismatch is a scientific observation and remains in lift_replay.json.
 
-verify_lifts.py compiles the archived C and C++ candidates, parses Python, then executes each candidate and its matched original with identical stdin. lift_replay.json preserves both observations and the comparison, including mismatches. Eight of 18 comparisons agreed on stdout, stderr and exit code. The six Calculator/Fibonacci candidates all differed from their original. Grade Analyzer agreed on eight of twelve comparisons. These cases measure observable behavior for those inputs only. GCC 13 accepted the saved C with warnings. Later toolchains may reject the undeclared glibc scanf symbol in the grade lift.
+## Provenance and interpretation
 
-## Extension programs
+The native analyzer and the historical test binaries originate from project revision e8c72bdc128b03004a80e013ae3dda98d6044a39. Stored JSONL training examples are archived inputs from individual runs, not independently validated labels or a held-out evaluation dataset. The grade run documents one configuration. The live benchmark uses fresh process observations and separately computed reference answers. The deposit contains no measured retrieval-speed, GPU-speedup, vulnerability-detection or token-compression experiment; its figures make no claims about those quantities.
 
-gcd exercises Euclidean division, zero operands and invalid input. run_count counts adjacent character runs and covers empty input, repeated characters, transitions and a final line without a newline. Both were added for this deposit. Rebuild the four binaries on Linux from the supplement root:
-
-```sh
-for name in gcd run_count; do
-  for opt in O0 O2; do
-    gcc -std=c99 -Wall -Wextra -Werror "-$opt" "extension/src/$name.c" -o "extension/bin/${name}_$opt.exe"
-  done
-done
-```
-
-replay.json records the compiler and binutils versions used for this release. Builds on other toolchains can have different hashes. Run the checksum verification before rebuilding. The extension tests exercise the native analyzer and original executable behavior. Full neural lifting and training were not run on the extension.
+**Artifact citation:** Omain project. Omain executable benchmark and replay data, version 2.0.0 (2026). GitHub. https://github.com/Bluehorizon65/omain-journal-artifacts/releases/tag/v2.0.0
