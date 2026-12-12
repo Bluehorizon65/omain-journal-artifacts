@@ -1,0 +1,6 @@
+run,seed,seconds,peak_vram_gb,steps,samples,final_loss,train_seconds,trainer_peak_vram_gb,status,guard_notes
+1,1,113,8.31,36,95,0.4388,83.7,7.37,completed,"Unloaded Ollama models to free VRAM: nomic-embed-text:latest"
+2,2,97,6.38,36,95,0.4309,73.7,5.42,completed,""
+3,3,90,8.04,36,95,0.4435,70.0,7.08,completed,""
+4,4,92,8.24,36,95,0.4415,72.1,7.29,completed,""
+5,5,96,5.82,36,95,0.4505,75.2,4.85,completed,""

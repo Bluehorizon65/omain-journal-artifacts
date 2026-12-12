@@ -1,0 +1,48 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1207 16:12:51.712000 420484 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 16:12:51.744000 420484 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+guard: nonempty fraction 1.00
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1207 16:16:09.640000 426131 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 16:16:09.661000 426131 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+purged ['LLM4Binary/llm4decompile-1.3b-v1.5'] 2.7G
+free GB 36
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1207 16:44:15.119000 465434 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 16:44:15.136000 465434 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+guard: nonempty fraction 1.00
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1207 16:46:14.270000 468208 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 16:46:14.287000 468208 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+purged ['LLM4Binary/llm4decompile-1.3b-v2'] 2.7G
+free GB 36
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1209 10:09:48.815000 105075 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 10:09:48.837000 105075 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:   1%|          | 2/219 [00:00<00:13, 16.12it/s]Loading weights:  11%|█         | 24/219 [00:00<00:01, 125.20it/s]Loading weights:  43%|████▎     | 94/219 [00:00<00:00, 371.58it/s]Loading weights:  63%|██████▎   | 137/219 [00:00<00:00, 393.29it/s]Loading weights:  96%|█████████▋| 211/219 [00:00<00:00, 510.75it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 406.85it/s]
+guard: nonempty fraction 1.00
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1209 10:10:19.216000 105899 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 10:10:19.233000 105899 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 49/219 [00:00<00:00, 480.84it/s]Loading weights:  54%|█████▍    | 119/219 [00:00<00:00, 607.58it/s]Loading weights:  89%|████████▊ | 194/219 [00:00<00:00, 665.93it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 651.87it/s]
+purged ['LLM4Binary/llm4decompile-1.3b-v1.5'] 2.7G
+free GB 36
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1209 10:34:58.331000 142492 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 10:34:58.348000 142492 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 51/219 [00:00<00:00, 500.19it/s]Loading weights:  57%|█████▋    | 125/219 [00:00<00:00, 636.82it/s]Loading weights:  89%|████████▉ | 195/219 [00:00<00:00, 665.31it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 667.15it/s]
+guard: nonempty fraction 1.00
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1209 10:36:06.267000 144039 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 10:36:06.284000 144039 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 53/219 [00:00<00:00, 526.28it/s]Loading weights:  56%|█████▌    | 123/219 [00:00<00:00, 623.32it/s]Loading weights:  89%|████████▉ | 195/219 [00:00<00:00, 666.84it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 662.46it/s]
+purged ['LLM4Binary/llm4decompile-1.3b-v2'] 2.7G
+free GB 36

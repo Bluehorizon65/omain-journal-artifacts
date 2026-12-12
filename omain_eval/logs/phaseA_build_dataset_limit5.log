@@ -1,0 +1,2 @@
+rows 656 fields ['task_id', 'type', 'c_func', 'c_test', 'input_asm_prompt']
+indexed 5 excluded 0

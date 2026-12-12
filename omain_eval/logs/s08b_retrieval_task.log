@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "$REPO/omain_eval/scripts/retrieval_task.py", line 14, in <module>
+    Q = emb([c["code"] for c in qs]); T = emb([m["func_src"] for m in metas])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$REPO/omain_eval/scripts/retrieval_task.py", line 11, in emb
+    return np.array([requests.post("http://localhost:11434/api/embeddings", json={"model": a.model, "prompt": prefix + t}).json()["embedding"] for t in texts], dtype=np.float32)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'embedding'
+{'source': 'omain', 'size': 1000, 'scheme': 'fp32', 'hit1': 0.24, 'hit10': 0.36, 'mrr': 0.27699561215145285, 'bytes_per_vec': 3072}
+{'source': 'omain', 'size': 1000, 'scheme': '8bit_perdim', 'hit1': 0.24, 'hit10': 0.36, 'mrr': 0.2769586178651269, 'bytes_per_vec': 768.0}
+{'source': 'omain', 'size': 1000, 'scheme': '8bit_global', 'hit1': 0.24, 'hit10': 0.36, 'mrr': 0.2769920294919145, 'bytes_per_vec': 768.0}
+{'source': 'omain', 'size': 1000, 'scheme': '4bit_perdim', 'hit1': 0.23666666666666666, 'hit10': 0.36333333333333334, 'mrr': 0.2736237761730222, 'bytes_per_vec': 384.0}
+{'source': 'omain', 'size': 1000, 'scheme': '4bit_global', 'hit1': 0.21, 'hit10': 0.36, 'mrr': 0.2504744981039804, 'bytes_per_vec': 384.0}
+{'source': 'omain', 'size': 1000, 'scheme': '2bit_perdim', 'hit1': 0.17333333333333334, 'hit10': 0.31666666666666665, 'mrr': 0.2165247252520164, 'bytes_per_vec': 192.0}
+{'source': 'omain', 'size': 1000, 'scheme': '2bit_global', 'hit1': 0.21333333333333335, 'hit10': 0.34, 'mrr': 0.2517171523427378, 'bytes_per_vec': 192.0}
+{'source': 'omain', 'size': 10000, 'scheme': 'fp32', 'hit1': 0.24, 'hit10': 0.36, 'mrr': 0.2769934001286645, 'bytes_per_vec': 3072}
+{'source': 'omain', 'size': 10000, 'scheme': '8bit_perdim', 'hit1': 0.24, 'hit10': 0.36333333333333334, 'mrr': 0.27740939196941633, 'bytes_per_vec': 768.0}
+{'source': 'omain', 'size': 10000, 'scheme': '8bit_global', 'hit1': 0.24333333333333335, 'hit10': 0.36333333333333334, 'mrr': 0.2801284350243296, 'bytes_per_vec': 768.0}
+{'source': 'omain', 'size': 10000, 'scheme': '4bit_perdim', 'hit1': 0.24333333333333335, 'hit10': 0.35333333333333333, 'mrr': 0.27886867857792186, 'bytes_per_vec': 384.0}
+{'source': 'omain', 'size': 10000, 'scheme': '4bit_global', 'hit1': 0.23333333333333334, 'hit10': 0.37333333333333335, 'mrr': 0.27048806811173826, 'bytes_per_vec': 384.0}
+{'source': 'omain', 'size': 10000, 'scheme': '2bit_perdim', 'hit1': 0.21333333333333335, 'hit10': 0.32, 'mrr': 0.24808778394313105, 'bytes_per_vec': 192.0}
+{'source': 'omain', 'size': 10000, 'scheme': '2bit_global', 'hit1': 0.20666666666666667, 'hit10': 0.33666666666666667, 'mrr': 0.24676709152337206, 'bytes_per_vec': 192.0}
+{'source': 'omain', 'size': 50000, 'scheme': 'fp32', 'hit1': 0.24, 'hit10': 0.36, 'mrr': 0.2769778802790073, 'bytes_per_vec': 3072}
+{'source': 'omain', 'size': 50000, 'scheme': '8bit_perdim', 'hit1': 0.24, 'hit10': 0.36, 'mrr': 0.2769924118497631, 'bytes_per_vec': 768.0}
+{'source': 'omain', 'size': 50000, 'scheme': '8bit_global', 'hit1': 0.24333333333333335, 'hit10': 0.36333333333333334, 'mrr': 0.2799918950782194, 'bytes_per_vec': 768.0}
+{'source': 'omain', 'size': 50000, 'scheme': '4bit_perdim', 'hit1': 0.23666666666666666, 'hit10': 0.36, 'mrr': 0.2724303964696921, 'bytes_per_vec': 384.0}
+{'source': 'omain', 'size': 50000, 'scheme': '4bit_global', 'hit1': 0.25666666666666665, 'hit10': 0.36333333333333334, 'mrr': 0.2901218679790212, 'bytes_per_vec': 384.0}
+{'source': 'omain', 'size': 50000, 'scheme': '2bit_perdim', 'hit1': 0.18, 'hit10': 0.2966666666666667, 'mrr': 0.21585516865909596, 'bytes_per_vec': 192.0}
+{'source': 'omain', 'size': 50000, 'scheme': '2bit_global', 'hit1': 0.20666666666666667, 'hit10': 0.35, 'mrr': 0.24597123704163848, 'bytes_per_vec': 192.0}

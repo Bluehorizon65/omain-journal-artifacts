@@ -1,0 +1,13 @@
+{
+ "n": 20,
+ "original_pass": 20,
+ "broken_compile_fail": 20,
+ "broken_runtime_fail": 20,
+ "ref_identical_strict": true,
+ "ref_identical_lenient": true,
+ "ref_stderr_differs_strict": false,
+ "ref_stderr_differs_lenient": true,
+ "ref_stdout_differs_strict": false,
+ "ref_stdout_differs_lenient": false,
+ "SELFTEST": "PASS"
+}

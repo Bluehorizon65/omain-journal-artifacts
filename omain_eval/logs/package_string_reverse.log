@@ -1,0 +1,147 @@
+Job 5abf907a launched for string_reverse.exe
+
+[   0.0s]  1/12 native_analysis        running        Parsing headers, sections and symbols of string_reverse.exe...
+[   0.0s]  1/12 native_analysis        success        ELF/x86_64: 14 functions → 2 user routines kept, 7 CRT stubs stripped, 2 literals recovered.
+[   0.0s]  2/12 decompilation          running        Splitting basic blocks, building CFGs and emitting structured pseudo-C...
+[   0.0s]  2/12 decompilation          success        Recovered 10 basic blocks, 10 edges, 1 loop(s); 103 lines of pseudo-C.
+[   0.0s]  3/12 semantic_lifting       running        Dynamic analysis: deriving stdin test cases and recording the original binary's behaviour...
+[   0.0s]  3/12 semantic_lifting       running        Recorded 1 reference run(s). Lifting machine code to C with qwen2.5-coder:7b...
+[   7.2s]  3/12 semantic_lifting       success        Drafted 25 lines of C from 103 lines of pseudo-C.
+[   7.2s]  4/12 verification           running        Closed-loop gates on C: compile+link, string provenance, then stdout equivalence vs the original binary...
+[   8.3s]  4/12 verification           running        [C] attempt 1: behavior → reflection repair
+[  13.0s]  4/12 verification           running        [C] attempt 2: passed ✓
+[  13.0s]  4/12 verification           running        Translating the verified C into cpp, python...
+[  17.1s]  4/12 verification           running        [CPP] attempt 1: passed ✓
+[  17.2s]  4/12 verification           running        [PYTHON] attempt 1: passed ✓
+[  17.2s]  4/12 verification           success        C: ✓ compile / ✓ behaviour (2 att.), CPP: ✓ compile / ✓ behaviour (1 att.), PYTHON: ✓ compile / ✓ behaviour (1 att.)
+[  17.2s]  5/12 context_analysis       running        Understanding what the program does and recommending dataset topics...
+[  22.0s]  5/12 context_analysis       awaiting_input Checkpoint: choose dataset topics and add PDFs / URLs / searches.
+
+>>> Checkpoint: submitting PDF=nonexistent.pdf, URL, custom search, topic 'string manipulation algorithms'
+
+[  22.0s]  5/12 context_analysis       success        The program reads a string, reverses it in place, and prints both the original and reversed strings.
+[  22.0s]  6/12 knowledge_acquisition  running        Collecting knowledge from uploads, URLs and DuckDuckGo search...
+[  22.0s]  6/12 knowledge_acquisition  success        Acquired 1 source(s), 81 chars of knowledge.
+[  22.0s]  7/12 dataset_synthesis      running        Building grounded pairs from verified artifacts...
+[  22.0s]  7/12 dataset_synthesis      running        49 grounded pairs. Generating 16 code-analysis pairs...
+[  45.3s]  7/12 dataset_synthesis      running        Knowledge pairs 5/40
+[  48.9s]  7/12 dataset_synthesis      running        Knowledge pairs 10/40
+[  53.3s]  7/12 dataset_synthesis      running        Knowledge pairs 15/40
+[  57.1s]  7/12 dataset_synthesis      running        Knowledge pairs 20/40
+[  60.2s]  7/12 dataset_synthesis      running        Knowledge pairs 25/40
+[  62.6s]  7/12 dataset_synthesis      running        Knowledge pairs 30/40
+[  65.9s]  7/12 dataset_synthesis      running        Knowledge pairs 34/40
+[  70.1s]  7/12 dataset_synthesis      running        Knowledge pairs 39/40
+[  71.4s]  7/12 dataset_synthesis      running        Knowledge pairs 40/40
+[  71.4s]  7/12 dataset_synthesis      success        Synthesized 105 raw pairs: 49 grounded, 16 code, 40 knowledge
+[  71.4s]  8/12 dataset_validation     running        Validating schema, removing empties/duplicates, measuring token lengths...
+[  71.4s]  8/12 dataset_validation     success        103/105 pairs kept (quality 98.1%), ~19,531 tokens.
+[  71.4s]  9/12 rag_indexing           running        Embedding (nomic-embed-text) and quantizing into a 4-bit Turbovec index...
+[  72.9s]  9/12 rag_indexing           success        Indexed 4 chunks · 8.0× smaller than FP32 · probe latency 1376.7 ms.
+[  72.9s] 10/12 adaptive_training      running        Waiting for GPU, then Zero-OOM profiling for use-case “general coding assistant”...
+[  77.9s] 10/12 adaptive_training      running        Tier 2 · 8–12GB Balanced · NVIDIA GeForce RTX 4070 (11.17/11.59 GB free) → $HOME/omain_models/qwen2.5-3b-instruct, seq 2048, batch 2×4
+[  77.9s] 10/12 adaptive_training      running        sizing: {"time": 1796877730.2043452, "samples": 103, "effective_batch": 8, "epochs": 3, "max_steps": 39}
+[  82.0s] 10/12 adaptive_training      running        Loading $HOME/omain_models/qwen2.5-3b-instruct in 4-bit (first run downloads weights)...
+[  84.6s] 10/12 adaptive_training      running        Base model loaded in 2.7s
+[  89.0s] 10/12 adaptive_training      running        eval: {"time": 1796877741.2643347, "phase": "before", "loss": 1.5415}
+[  95.2s] 10/12 adaptive_training      running        Step 1/39 · loss 1.9568 · VRAM 3.69 GB
+[  96.1s] 10/12 adaptive_training      running        Step 2/39 · loss 1.9084 · VRAM 4.58 GB
+[  96.9s] 10/12 adaptive_training      running        Step 3/39 · loss 1.7129 · VRAM 4.58 GB
+[  97.7s] 10/12 adaptive_training      running        Step 4/39 · loss 1.4581 · VRAM 4.58 GB
+[  98.6s] 10/12 adaptive_training      running        Step 5/39 · loss 1.2199 · VRAM 4.58 GB
+[  99.3s] 10/12 adaptive_training      running        Step 6/39 · loss 1.3561 · VRAM 4.58 GB
+[ 100.3s] 10/12 adaptive_training      running        Step 7/39 · loss 1.0409 · VRAM 4.58 GB
+[ 100.9s] 10/12 adaptive_training      running        Step 8/39 · loss 1.1651 · VRAM 4.58 GB
+[ 101.9s] 10/12 adaptive_training      running        Step 9/39 · loss 1.0047 · VRAM 4.78 GB
+[ 102.5s] 10/12 adaptive_training      running        Step 10/39 · loss 1.0184 · VRAM 4.78 GB
+[ 103.5s] 10/12 adaptive_training      running        Step 11/39 · loss 0.863 · VRAM 4.78 GB
+[ 104.2s] 10/12 adaptive_training      running        Step 12/39 · loss 0.9957 · VRAM 4.78 GB
+[ 105.6s] 10/12 adaptive_training      running        Step 13/39 · loss 0.8932 · VRAM 4.78 GB
+[ 106.2s] 10/12 adaptive_training      running        Step 14/39 · loss 0.8654 · VRAM 4.78 GB
+[ 106.9s] 10/12 adaptive_training      running        Step 15/39 · loss 0.773 · VRAM 4.78 GB
+[ 107.7s] 10/12 adaptive_training      running        Step 16/39 · loss 0.7428 · VRAM 4.78 GB
+[ 108.2s] 10/12 adaptive_training      running        Step 17/39 · loss 0.8111 · VRAM 4.78 GB
+[ 109.1s] 10/12 adaptive_training      running        Step 18/39 · loss 0.5732 · VRAM 4.78 GB
+[ 109.9s] 10/12 adaptive_training      running        Step 19/39 · loss 0.4431 · VRAM 4.78 GB
+[ 110.9s] 10/12 adaptive_training      running        Step 20/39 · loss 0.5308 · VRAM 4.78 GB
+[ 111.7s] 10/12 adaptive_training      running        Step 21/39 · loss 0.5018 · VRAM 4.78 GB
+[ 112.5s] 10/12 adaptive_training      running        Step 22/39 · loss 0.4379 · VRAM 4.78 GB
+[ 113.4s] 10/12 adaptive_training      running        Step 23/39 · loss 0.3745 · VRAM 4.78 GB
+[ 114.4s] 10/12 adaptive_training      running        Step 24/39 · loss 0.3631 · VRAM 4.78 GB
+[ 115.2s] 10/12 adaptive_training      running        Step 25/39 · loss 0.4691 · VRAM 4.8 GB
+[ 116.0s] 10/12 adaptive_training      running        Step 26/39 · loss 0.3094 · VRAM 4.8 GB
+[ 116.8s] 10/12 adaptive_training      running        Step 27/39 · loss 0.3719 · VRAM 4.8 GB
+[ 117.6s] 10/12 adaptive_training      running        Step 28/39 · loss 0.4553 · VRAM 4.8 GB
+[ 118.3s] 10/12 adaptive_training      running        Step 29/39 · loss 0.3719 · VRAM 4.8 GB
+[ 119.2s] 10/12 adaptive_training      running        Step 30/39 · loss 0.2376 · VRAM 4.8 GB
+[ 120.0s] 10/12 adaptive_training      running        Step 31/39 · loss 0.3034 · VRAM 4.8 GB
+[ 120.9s] 10/12 adaptive_training      running        Step 32/39 · loss 0.3825 · VRAM 4.8 GB
+[ 122.0s] 10/12 adaptive_training      running        Step 33/39 · loss 0.3774 · VRAM 4.8 GB
+[ 122.9s] 10/12 adaptive_training      running        Step 34/39 · loss 0.3147 · VRAM 4.95 GB
+[ 123.7s] 10/12 adaptive_training      running        Step 35/39 · loss 0.1868 · VRAM 4.95 GB
+[ 124.3s] 10/12 adaptive_training      running        Step 36/39 · loss 0.4541 · VRAM 4.95 GB
+[ 125.2s] 10/12 adaptive_training      running        Step 37/39 · loss 0.4285 · VRAM 4.95 GB
+[ 125.9s] 10/12 adaptive_training      running        Step 38/39 · loss 0.3249 · VRAM 4.95 GB
+[ 126.6s] 10/12 adaptive_training      running        Step 39/39 · loss 0.356 · VRAM 4.95 GB
+[ 127.3s] 10/12 adaptive_training      running        adapter: {"time": 1796877779.6159961, "validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "/home/
+[ 128.4s] 10/12 adaptive_training      running        eval: {"time": 1796877780.6857078, "phase": "after", "loss": 0.3118}
+[ 131.9s] 10/12 adaptive_training      success        Trained 39 steps in 37.0s on $HOME/omain_models/qwen2.5-3b-instruct · peak VRAM 4.95 GB.
+[ 131.9s] 11/12 model_evaluation       running        Validating adapter tensors and comparing loss before/after training...
+[ 131.9s] 11/12 model_evaluation       success        Adapter valid (504 tensors, LoRA-B trained 252/252); loss 1.5415 → 0.3118 (79.8% better).
+[ 131.9s] 12/12 packaging              running        Assembling sources, tests, adapter, dataset, RAG and service into a ZIP...
+[ 135.9s] 12/12 packaging              completed      Package ready: string_reverse_augmented_software_package.zip (112.9 MB, 28 files) in 135.9s.
+
+=== Stage assertions (job 5abf907a, 135.9s) ===
+  [32m✓[0m pipeline completed (error=None)
+  [32m✓[0m user functions recovered: ['main', 'reverse_str']
+  [32m✓[0m CRT boilerplate stripped: 7
+  [32m✓[0m CFG: 10 blocks, 1 loops
+  [32m✓[0m reference runs recorded: 1
+  [32m✓[0m c: compiles + links (2 attempts, 0 warnings)
+  [32m✓[0m c: stdout identical to original binary on 1 input(s)
+  [32m✓[0m c: zero register leaks
+  [32m✓[0m cpp: compiles + links (1 attempts, 0 warnings)
+  [32m✓[0m cpp: stdout identical to original binary on 1 input(s)
+  [32m✓[0m cpp: zero register leaks
+  [32m✓[0m python: compiles + links (1 attempts, 0 warnings)
+  [32m✓[0m python: stdout identical to original binary on 1 input(s)
+  [32m✓[0m python: zero register leaks
+  [32m✓[0m context: The program reads a string, reverses it in place, and prints both the original and reversed strings....
+  [31m✗[0m PDF upload parsed ([])
+  [31m✗[0m web knowledge acquired: ['text']
+  [32m✓[0m dataset: 103/105 clean pairs, by source {'grounded': 49, 'code': 16, 'knowledge': 38}
+  [32m✓[0m dataset mixes grounded + knowledge pairs
+  [32m✓[0m turbovec index: 4 chunks, 8.0x
+  [32m✓[0m RAG query hit: {'kind': 'knowledge', 'origin': 'pasted text', 'type': 'text', 'chunk': 1, 'total_chunks': 1}
+  [32m✓[0m real QLoRA training on $HOME/omain_models/qwen2.5-3b-instruct (Tier 2 · 8–12GB Balanced)
+  [32m✓[0m adapter valid: 504 tensors, 119.8 MB, LoRA-B 252/252
+  [32m✓[0m loss improved 1.5415 -> 0.3118
+  [32m✓[0m adapter inference endpoint: {'response': 'This program reads in two integers from standard input and prints their sum to stdout.', 'load_seconds': 3.4, 'generate_seconds': 0.8, 'new_tokens
+  [32m✓[0m package download: 112.9 MB
+
+=== Final software package ===
+  [32m✓[0m package contains README.md
+  [32m✓[0m package contains src/Makefile
+  [32m✓[0m package contains tests/cases.json
+  [32m✓[0m package contains ai_model/adapter_model.safetensors
+  [32m✓[0m package contains ai_model/adapter_config.json
+  [32m✓[0m package contains dataset/training_dataset.jsonl
+  [32m✓[0m package contains rag/knowledge.jsonl
+  [32m✓[0m package contains rag/vectors.npy
+  [32m✓[0m package contains service/api_server.py
+  [32m✓[0m package contains docs/VERIFICATION_REPORT.json
+    gcc -Wall -Wextra -std=c99 -O2 -o string_reverse_c string_reverse.c -lm
+    g++ -Wall -Wextra -std=c++17 -O2 -o string_reverse_cpp string_reverse.cpp
+    python3 ../tests/test_equivalence.py --with-original
+    [PASS] c        stdin='' -> 'Original: Decompiler\nReversed: relipmoceD\n'
+    [PASS] cpp      stdin='' -> 'Original: Decompiler\nReversed: relipmoceD\n'
+    [PASS] python   stdin='' -> 'Original: Decompiler\nReversed: relipmoceD\n'
+    [PASS] original stdin='' -> 'Original: Decompiler\nReversed: relipmoceD\n'
+    ALL EQUIVALENT
+  [32m✓[0m `make test`: rebuilt C/C++/Python match the original binary
+  [32m✓[0m service /health: {'status': 'online', 'package': 'string_reverse', 'inference_backend': 'lora_adapter', 'knowledge_chunks': 4}
+  [32m✓[0m service /search top hit: pasted text
+  [32m✓[0m service /ask [lora_adapter]: 'A score of 85 corresponds to a B- grade.'
+    (package extracted at /tmp/omain_pkg_b2tt9ib7)
+
+2 CHECK(S) FAILED: PDF upload parsed ([]); web knowledge acquired: ['text']

@@ -1,0 +1,25 @@
+\begin{tabular}{lrrrr}
+\toprule
+method & edit_sim & len_ratio & ccn_ratio & ident_jaccard \\
+\midrule
+ghidra & 0.295 & 1.973 & 1.362 & 0.197 \\
+ghidra__clang & 0.294 & 2.166 & 1.385 & 0.195 \\
+llm4d_end1p3b & 0.572 & 0.897 & 0.954 & 0.373 \\
+llm4d_end6p7b4bit & 0.609 & 0.909 & 0.951 & 0.391 \\
+llm4d_ref1p3b & 0.602 & 0.908 & 1.003 & 0.397 \\
+llm4d_ref6p7b4bit & 0.604 & 0.909 & 0.940 & 0.400 \\
+omain & 0.469 & 0.922 & 1.021 & 0.464 \\
+omain__clang & 0.471 & 1.047 & 1.126 & 0.450 \\
+omain__stripped & 0.182 & 0.142 & 0.269 & 0.207 \\
+omain_t0 & 0.466 & 0.944 & 1.077 & 0.457 \\
+omain_t1 & 0.462 & 0.953 & 1.074 & 0.455 \\
+omain_t2 & 0.465 & 1.000 & 1.102 & 0.462 \\
+omain_t3 & 0.465 & 0.983 & 1.066 & 0.457 \\
+zs_Qwen2.5-0.5B-Instruct & 0.128 & 0.437 & 0.346 & 0.105 \\
+zs_Qwen2.5-1.5B-Instruct & 0.254 & 1.825 & 0.842 & 0.264 \\
+zs_Qwen2.5-3B-Instruct & 0.242 & 1.625 & 0.927 & 0.162 \\
+zs_Qwen2.5-7B-Instruct_4bit & 0.284 & 1.837 & 1.144 & 0.156 \\
+zs_Qwen2.5-Coder-1.5B-Instruct & 0.296 & 1.506 & 0.774 & 0.305 \\
+zs_Qwen2.5-Coder-7B-Instruct_4bit & 0.321 & 1.545 & 0.976 & 0.248 \\
+\bottomrule
+\end{tabular}

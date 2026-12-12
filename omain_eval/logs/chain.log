@@ -1,0 +1,47 @@
+2026-12-07T15:22:45+05:30 start s02_dataset
+2026-12-07T15:22:45+05:30 done s02_dataset
+2026-12-07T15:22:45+05:30 start s02b_extra_data
+2026-12-07T15:24:27+05:30 done s02b_extra_data
+2026-12-07T15:24:27+05:30 start s04_ghidra
+2026-12-07T16:12:42+05:30 done s04_ghidra
+2026-12-07T16:12:42+05:30 start s05_llm4d_1p3b
+2026-12-07T17:05:32+05:30 done s05_llm4d_1p3b
+2026-12-07T17:05:32+05:30 start s05b_llm4d_6p7b
+2026-12-07T18:30:45+05:30 done s05b_llm4d_6p7b
+2026-12-07T18:30:45+05:30 start s05c_zeroshot_sweep
+2026-12-07T22:22:27+05:30 done s05c_zeroshot_sweep
+2026-12-07T22:22:27+05:30 start s05d_own9
+2026-12-07T22:23:33+05:30 done s05d_own9
+2026-12-07T22:23:33+05:30 start s06_omain
+2026-12-09T02:20:24+05:30 done s06_omain
+2026-12-09T02:20:24+05:30 start s06b_robustness
+2026-12-09T09:19:19+05:30 PAUSED by author request (fix F1-F4); s06b_robustness interrupted
+2026-12-09T10:09:43+05:30 start s05_llm4d_1p3b
+2026-12-09T10:58:15+05:30 done s05_llm4d_1p3b
+2026-12-09T10:58:15+05:30 start s05b_llm4d_6p7b
+2026-12-09T12:18:53+05:30 done s05b_llm4d_6p7b
+2026-12-09T12:18:53+05:30 start s06_omain
+2026-12-09T14:40:17+05:30 s06_omain OOM (D32 fix), restarting
+2026-12-09T14:40:17+05:30 start s06_omain
+2026-12-09T19:06:56+05:30 done s06_omain
+2026-12-09T19:06:56+05:30 start s06b_robustness
+2026-12-09T21:10:25+05:30 done s06b_robustness
+2026-12-09T21:10:25+05:30 start s07_repair
+2026-12-10T01:26:16+05:30 done s07_repair
+2026-12-10T01:26:16+05:30 start s08_retrieval
+2026-12-10T09:18:08+05:30 s08 network failure fixed (re-cloned), restarting
+2026-12-10T09:18:08+05:30 start s08_retrieval
+2026-12-10T09:36:49+05:30 done s08_retrieval
+2026-12-10T09:36:49+05:30 start s08b_retrieval_task
+2026-12-10T09:51:59+05:30 done s08b_retrieval_task
+2026-12-10T09:51:59+05:30 start s09_training
+2026-12-10T10:00:08+05:30 done s09_training
+2026-12-10T10:00:08+05:30 start s10_package
+2026-12-10T10:13:28+05:30 done s10_package
+2026-12-10T10:13:28+05:30 start s11_analyze
+2026-12-10T10:15:36+05:30 s11 analysis fix (D34), restarting
+2026-12-10T10:15:36+05:30 start s11_analyze
+2026-12-10T10:15:49+05:30 done s11_analyze
+2026-12-10T10:15:49+05:30 start s12_software_quality
+2026-12-10T10:16:03+05:30 done s12_software_quality
+2026-12-10T10:16:03+05:30 all stages finished

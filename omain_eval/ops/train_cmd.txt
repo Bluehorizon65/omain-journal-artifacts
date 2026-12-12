@@ -1,0 +1,1 @@
+HF_HUB_OFFLINE=1 UNSLOTH_DISABLE_STATISTICS=1 python omain_eval/scripts/train_seeded.py --dataset reviewer_package/runs/grade/training_dataset.jsonl --out omain_eval/work/train_seed<seed> --epochs 3 --base-model $HOME/omain_models/qwen2.5-3b-instruct

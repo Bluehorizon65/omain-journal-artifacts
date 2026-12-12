@@ -1,0 +1,149 @@
+Job e8e600db launched for fibonacci.exe
+
+[   0.0s]  1/12 native_analysis        running        Parsing headers, sections and symbols of fibonacci.exe...
+[   0.0s]  1/12 native_analysis        success        ELF/x86_64: 12 functions → 2 user routines kept, 7 CRT stubs stripped, 1 literals recovered.
+[   0.0s]  2/12 decompilation          running        Splitting basic blocks, building CFGs and emitting structured pseudo-C...
+[   0.0s]  2/12 decompilation          success        Recovered 8 basic blocks, 10 edges, 2 loop(s); 75 lines of pseudo-C.
+[   0.0s]  3/12 semantic_lifting       running        Dynamic analysis: deriving stdin test cases and recording the original binary's behaviour...
+[   0.0s]  3/12 semantic_lifting       running        Recorded 1 reference run(s). Lifting machine code to C with qwen2.5-coder:7b...
+[   7.6s]  3/12 semantic_lifting       success        Drafted 21 lines of C from 75 lines of pseudo-C.
+[   7.6s]  4/12 verification           running        Closed-loop gates on C: compile+link, string provenance, then stdout equivalence vs the original binary...
+[   7.6s]  4/12 verification           running        [C] attempt 1: warnings → reflection repair
+[   9.8s]  4/12 verification           running        [C] attempt 2: passed ✓
+[   9.8s]  4/12 verification           running        Translating the verified C into cpp, python...
+[  13.7s]  4/12 verification           running        [CPP] attempt 1: passed ✓
+[  13.7s]  4/12 verification           running        [PYTHON] attempt 1: passed ✓
+[  13.7s]  4/12 verification           success        C: ✓ compile / ✓ behaviour (2 att.), CPP: ✓ compile / ✓ behaviour (1 att.), PYTHON: ✓ compile / ✓ behaviour (1 att.)
+[  13.7s]  5/12 context_analysis       running        Understanding what the program does and recommending dataset topics...
+[  18.2s]  5/12 context_analysis       awaiting_input Checkpoint: choose dataset topics and add PDFs / URLs / searches.
+
+>>> Checkpoint: submitting PDF=nonexistent.pdf, URL, custom search, topic 'dataset topic'
+
+[  18.2s]  5/12 context_analysis       success        The program calculates the Fibonacci number at a hardcoded position (10) and prints it using printf.
+[  18.2s]  6/12 knowledge_acquisition  running        Collecting knowledge from uploads, URLs and DuckDuckGo search...
+[  18.2s]  6/12 knowledge_acquisition  success        Acquired 1 source(s), 81 chars of knowledge.
+[  18.2s]  7/12 dataset_synthesis      running        Building grounded pairs from verified artifacts...
+[  18.3s]  7/12 dataset_synthesis      running        49 grounded pairs. Generating 16 code-analysis pairs...
+[  46.4s]  7/12 dataset_synthesis      running        Knowledge pairs 5/40
+[  49.3s]  7/12 dataset_synthesis      running        Knowledge pairs 10/40
+[  52.5s]  7/12 dataset_synthesis      running        Knowledge pairs 15/40
+[  56.5s]  7/12 dataset_synthesis      running        Knowledge pairs 20/40
+[  59.5s]  7/12 dataset_synthesis      running        Knowledge pairs 25/40
+[  63.2s]  7/12 dataset_synthesis      running        Knowledge pairs 30/40
+[  67.7s]  7/12 dataset_synthesis      running        Knowledge pairs 35/40
+[  70.8s]  7/12 dataset_synthesis      running        Knowledge pairs 40/40
+[  70.8s]  7/12 dataset_synthesis      success        Synthesized 105 raw pairs: 49 grounded, 16 code, 40 knowledge
+[  70.8s]  8/12 dataset_validation     running        Validating schema, removing empties/duplicates, measuring token lengths...
+[  70.8s]  8/12 dataset_validation     success        105/105 pairs kept (quality 100.0%), ~14,976 tokens.
+[  70.8s]  9/12 rag_indexing           running        Embedding (nomic-embed-text) and quantizing into a 4-bit Turbovec index...
+[  72.8s]  9/12 rag_indexing           success        Indexed 4 chunks · 8.0× smaller than FP32 · probe latency 1203.0 ms.
+[  72.8s] 10/12 adaptive_training      running        Waiting for GPU, then Zero-OOM profiling for use-case “general coding assistant”...
+[  82.9s] 10/12 adaptive_training      running        Tier 2 · 8–12GB Balanced · NVIDIA GeForce RTX 4070 (11.17/11.59 GB free) → $HOME/omain_models/qwen2.5-3b-instruct, seq 2048, batch 2×4
+[  82.9s] 10/12 adaptive_training      running        sizing: {"time": 1796877091.5678473, "samples": 105, "effective_batch": 8, "epochs": 3, "max_steps": 42}
+[  87.6s] 10/12 adaptive_training      running        Loading $HOME/omain_models/qwen2.5-3b-instruct in 4-bit (first run downloads weights)...
+[  90.8s] 10/12 adaptive_training      running        Base model loaded in 3.2s
+[  95.0s] 10/12 adaptive_training      running        eval: {"time": 1796877103.720371, "phase": "before", "loss": 1.5738}
+[ 101.2s] 10/12 adaptive_training      running        Step 1/42 · loss 1.8424 · VRAM 4.01 GB
+[ 101.9s] 10/12 adaptive_training      running        Step 2/42 · loss 2.314 · VRAM 4.16 GB
+[ 102.6s] 10/12 adaptive_training      running        Step 3/42 · loss 1.9003 · VRAM 4.16 GB
+[ 103.1s] 10/12 adaptive_training      running        Step 4/42 · loss 2.0127 · VRAM 4.16 GB
+[ 103.9s] 10/12 adaptive_training      running        Step 5/42 · loss 1.4013 · VRAM 4.43 GB
+[ 104.7s] 10/12 adaptive_training      running        Step 6/42 · loss 1.2149 · VRAM 4.43 GB
+[ 105.6s] 10/12 adaptive_training      running        Step 7/42 · loss 1.1568 · VRAM 4.43 GB
+[ 106.0s] 10/12 adaptive_training      running        Step 8/42 · loss 1.3047 · VRAM 4.43 GB
+[ 107.0s] 10/12 adaptive_training      running        Step 9/42 · loss 0.979 · VRAM 4.46 GB
+[ 107.7s] 10/12 adaptive_training      running        Step 10/42 · loss 0.9911 · VRAM 4.46 GB
+[ 108.5s] 10/12 adaptive_training      running        Step 11/42 · loss 0.9391 · VRAM 4.46 GB
+[ 109.4s] 10/12 adaptive_training      running        Step 12/42 · loss 0.8247 · VRAM 4.46 GB
+[ 109.9s] 10/12 adaptive_training      running        Step 13/42 · loss 1.031 · VRAM 4.46 GB
+[ 110.8s] 10/12 adaptive_training      running        Step 14/42 · loss 1.0342 · VRAM 4.46 GB
+[ 111.4s] 10/12 adaptive_training      running        Step 15/42 · loss 0.7714 · VRAM 4.46 GB
+[ 112.2s] 10/12 adaptive_training      running        Step 16/42 · loss 0.7059 · VRAM 4.46 GB
+[ 113.0s] 10/12 adaptive_training      running        Step 17/42 · loss 0.6371 · VRAM 4.46 GB
+[ 113.7s] 10/12 adaptive_training      running        Step 18/42 · loss 0.6532 · VRAM 4.46 GB
+[ 114.3s] 10/12 adaptive_training      running        Step 19/42 · loss 0.4797 · VRAM 4.46 GB
+[ 115.2s] 10/12 adaptive_training      running        Step 20/42 · loss 0.4903 · VRAM 4.46 GB
+[ 115.9s] 10/12 adaptive_training      running        Step 21/42 · loss 0.5659 · VRAM 4.46 GB
+[ 116.7s] 10/12 adaptive_training      running        Step 22/42 · loss 0.5384 · VRAM 4.46 GB
+[ 117.2s] 10/12 adaptive_training      running        Step 23/42 · loss 0.7846 · VRAM 4.46 GB
+[ 117.9s] 10/12 adaptive_training      running        Step 24/42 · loss 0.6098 · VRAM 4.46 GB
+[ 118.6s] 10/12 adaptive_training      running        Step 25/42 · loss 0.514 · VRAM 4.46 GB
+[ 119.3s] 10/12 adaptive_training      running        Step 26/42 · loss 0.504 · VRAM 4.46 GB
+[ 120.2s] 10/12 adaptive_training      running        Step 27/42 · loss 0.3733 · VRAM 4.46 GB
+[ 120.3s] 10/12 adaptive_training      running        Step 28/42 · loss 0.3586 · VRAM 4.46 GB
+[ 121.3s] 10/12 adaptive_training      running        Step 29/42 · loss 0.3885 · VRAM 4.55 GB
+[ 122.0s] 10/12 adaptive_training      running        Step 30/42 · loss 0.3394 · VRAM 4.55 GB
+[ 122.8s] 10/12 adaptive_training      running        Step 31/42 · loss 0.4732 · VRAM 4.55 GB
+[ 123.5s] 10/12 adaptive_training      running        Step 32/42 · loss 0.4854 · VRAM 4.55 GB
+[ 124.1s] 10/12 adaptive_training      running        Step 33/42 · loss 0.5621 · VRAM 4.55 GB
+[ 124.7s] 10/12 adaptive_training      running        Step 34/42 · loss 0.5077 · VRAM 4.55 GB
+[ 125.5s] 10/12 adaptive_training      running        Step 35/42 · loss 0.4037 · VRAM 4.55 GB
+[ 126.5s] 10/12 adaptive_training      running        Step 36/42 · loss 0.3493 · VRAM 4.55 GB
+[ 127.1s] 10/12 adaptive_training      running        Step 37/42 · loss 0.3119 · VRAM 4.55 GB
+[ 128.0s] 10/12 adaptive_training      running        Step 38/42 · loss 0.231 · VRAM 4.55 GB
+[ 128.6s] 10/12 adaptive_training      running        Step 39/42 · loss 0.3247 · VRAM 4.55 GB
+[ 129.5s] 10/12 adaptive_training      running        Step 40/42 · loss 0.4142 · VRAM 4.55 GB
+[ 130.1s] 10/12 adaptive_training      running        Step 41/42 · loss 0.5457 · VRAM 4.55 GB
+[ 130.2s] 10/12 adaptive_training      running        Step 42/42 · loss 1.2723 · VRAM 4.55 GB
+[ 130.9s] 10/12 adaptive_training      running        adapter: {"time": 1796877139.5691073, "validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "/home/
+[ 131.8s] 10/12 adaptive_training      running        eval: {"time": 1796877140.5203753, "phase": "after", "loss": 0.423}
+[ 134.1s] 10/12 adaptive_training      success        Trained 42 steps in 34.5s on $HOME/omain_models/qwen2.5-3b-instruct · peak VRAM 4.55 GB.
+[ 134.1s] 11/12 model_evaluation       running        Validating adapter tensors and comparing loss before/after training...
+[ 134.1s] 11/12 model_evaluation       success        Adapter valid (504 tensors, LoRA-B trained 252/252); loss 1.5738 → 0.423 (73.1% better).
+[ 134.1s] 12/12 packaging              running        Assembling sources, tests, adapter, dataset, RAG and service into a ZIP...
+[ 138.1s] 12/12 packaging              completed      Package ready: fibonacci_augmented_software_package.zip (112.9 MB, 28 files) in 138.1s.
+
+=== Stage assertions (job e8e600db, 138.1s) ===
+  [32m✓[0m pipeline completed (error=None)
+  [32m✓[0m user functions recovered: ['main', 'fibonacci']
+  [32m✓[0m CRT boilerplate stripped: 7
+  [32m✓[0m CFG: 8 blocks, 2 loops
+  [32m✓[0m reference runs recorded: 1
+  [32m✓[0m c: compiles + links (2 attempts, 0 warnings)
+  [32m✓[0m c: stdout identical to original binary on 1 input(s)
+  [32m✓[0m c: zero register leaks
+  [32m✓[0m cpp: compiles + links (1 attempts, 0 warnings)
+  [32m✓[0m cpp: stdout identical to original binary on 1 input(s)
+  [32m✓[0m cpp: zero register leaks
+  [32m✓[0m python: compiles + links (1 attempts, 0 warnings)
+  [32m✓[0m python: stdout identical to original binary on 1 input(s)
+  [32m✓[0m python: zero register leaks
+  [32m✓[0m context: The program calculates the Fibonacci number at a hardcoded position (10) and prints it using printf....
+  [31m✗[0m PDF upload parsed ([])
+  [31m✗[0m web knowledge acquired: ['text']
+  [32m✓[0m dataset: 105/105 clean pairs, by source {'grounded': 49, 'code': 16, 'knowledge': 40}
+  [32m✓[0m dataset mixes grounded + knowledge pairs
+  [32m✓[0m turbovec index: 4 chunks, 8.0x
+  [32m✓[0m RAG query hit: {'kind': 'knowledge', 'origin': 'pasted text', 'type': 'text', 'chunk': 1, 'total_chunks': 1}
+  [32m✓[0m real QLoRA training on $HOME/omain_models/qwen2.5-3b-instruct (Tier 2 · 8–12GB Balanced)
+  [32m✓[0m adapter valid: 504 tensors, 119.8 MB, LoRA-B 252/252
+  [32m✓[0m loss improved 1.5738 -> 0.423
+  [32m✓[0m adapter inference endpoint: {'response': 'This program calculates Fibonacci numbers using recursion and memoization to improve performance.', 'load_seconds': 3.6, 'generate_seconds': 0.8, 
+  [32m✓[0m package download: 112.9 MB
+
+=== Final software package ===
+  [32m✓[0m package contains README.md
+  [32m✓[0m package contains src/Makefile
+  [32m✓[0m package contains tests/cases.json
+  [32m✓[0m package contains ai_model/adapter_model.safetensors
+  [32m✓[0m package contains ai_model/adapter_config.json
+  [32m✓[0m package contains dataset/training_dataset.jsonl
+  [32m✓[0m package contains rag/knowledge.jsonl
+  [32m✓[0m package contains rag/vectors.npy
+  [32m✓[0m package contains service/api_server.py
+  [32m✓[0m package contains docs/VERIFICATION_REPORT.json
+    gcc -Wall -Wextra -std=c99 -O2 -o fibonacci_c fibonacci.c -lm
+    g++ -Wall -Wextra -std=c++17 -O2 -o fibonacci_cpp fibonacci.cpp
+    python3 ../tests/test_equivalence.py --with-original
+    [PASS] c        stdin='' -> 'Fibonacci of 10 is 55\n'
+    [PASS] cpp      stdin='' -> 'Fibonacci of 10 is 55\n'
+    [PASS] python   stdin='' -> 'Fibonacci of 10 is 55\n'
+    [PASS] original stdin='' -> 'Fibonacci of 10 is 55\n'
+    ALL EQUIVALENT
+  [32m✓[0m `make test`: rebuilt C/C++/Python match the original binary
+  [32m✓[0m service /health: {'status': 'online', 'package': 'fibonacci', 'inference_backend': 'lora_adapter', 'knowledge_chunks': 4}
+  [32m✓[0m service /search top hit: pasted text
+  [32m✓[0m service /ask [lora_adapter]: 'The program calculates Fibonacci numbers using iteration instead of recursion as seen in the provided code. Given that it outputs "Fibonacci of 10 is 55" when run with inputs like \'8\\n58 23 76 85 12 9'
+    (package extracted at /tmp/omain_pkg_i5pk14uf)
+
+2 CHECK(S) FAILED: PDF upload parsed ([]); web knowledge acquired: ['text']

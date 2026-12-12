@@ -1,0 +1,3 @@
+a stage failed: 2026-12-09T14:06:15+05:30 s06_omain failed (see logs/s06_omain.log)
+a stage failed: 2026-12-10T01:26:21+05:30 s08_retrieval failed (see logs/s08_retrieval.log)
+a stage failed: 2026-12-10T10:13:38+05:30 s11_analyze failed (see logs/s11_analyze.log)

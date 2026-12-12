@@ -1,0 +1,20 @@
+metric rows 9005
+Traceback (most recent call last):
+  File "$REPO/omain_eval/scripts/analyze.py", line 19, in <module>
+    for opt, g in list(df.groupby("opt")) + [("ALL", df)]:
+                       ^^^^^^^^^^^^^^^^^
+  File "$REPO/env/lib/python3.12/site-packages/pandas/core/frame.py", line 9183, in groupby
+    return DataFrameGroupBy(
+           ^^^^^^^^^^^^^^^^^
+  File "$REPO/env/lib/python3.12/site-packages/pandas/core/groupby/groupby.py", line 1329, in __init__
+    grouper, exclusions, obj = get_grouper(
+                               ^^^^^^^^^^^^
+  File "$REPO/env/lib/python3.12/site-packages/pandas/core/groupby/grouper.py", line 1043, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'opt'
+metric rows 9005
+done
+$REPO/omain_eval/scripts/analyze2.py:6: UserWarning: Tight layout not applied. tight_layout cannot make Axes width small enough to accommodate all Axes decorations
+  def save(fig, n): fig.tight_layout(); fig.savefig(FIG / f"{n}.png", dpi=300); fig.savefig(FIG / f"{n}.pdf"); plt.close(fig)
+['MISSING hwcap.csv']
+written

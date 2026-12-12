@@ -1,0 +1,185 @@
+2026-12-12 17:39:15,368 [INFO] [Orchestrator] [f5eefd48] [native_analysis] Parsing headers, sections and symbols of grade_analyzer...
+INFO:     127.0.0.1:35070 - "GET /api/pipeline/stream/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:39:15,400 [INFO] [Orchestrator] [f5eefd48] [native_analysis] ELF/x86_64: 18 functions → 4 user routines kept, 7 CRT stubs stripped, 7 literals recovered.
+2026-12-12 17:39:15,400 [INFO] [Orchestrator] [f5eefd48] [decompilation] Splitting basic blocks, building CFGs and emitting structured pseudo-C...
+2026-12-12 17:39:15,413 [INFO] [Orchestrator] [f5eefd48] [decompilation] Recovered 43 basic blocks, 57 edges, 5 loop(s); 393 lines of pseudo-C.
+2026-12-12 17:39:15,413 [INFO] [Orchestrator] [f5eefd48] [semantic_lifting] Dynamic analysis: deriving stdin test cases and recording the original binary's behaviour...
+INFO:     127.0.0.1:35072 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:39:23,187 [INFO] [Orchestrator] [f5eefd48] [semantic_lifting] Recorded 4 reference run(s). Lifting machine code to C with qwen2.5-coder:7b...
+INFO:     127.0.0.1:35104 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:39:35,984 [INFO] [Orchestrator] [f5eefd48] [semantic_lifting] Drafted 71 lines of C from 393 lines of pseudo-C.
+2026-12-12 17:39:35,984 [INFO] [Orchestrator] [f5eefd48] [verification] Closed-loop gates on C: compile+link, string provenance, then stdout equivalence vs the original binary...
+2026-12-12 17:39:36,097 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 1: behavior → reflection repair
+INFO:     127.0.0.1:60358 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:39:48,028 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 2: behavior → reflection repair
+INFO:     127.0.0.1:46212 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:40:00,544 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 3: behavior → reflection repair
+INFO:     127.0.0.1:59280 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:40:11,362 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 4: behavior → reflection repair
+INFO:     127.0.0.1:38082 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:40:21,071 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 5: behavior → reflection repair
+INFO:     127.0.0.1:38006 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:40:31,707 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 6: behavior → reflection repair
+INFO:     127.0.0.1:34054 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:40:41,823 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 7: behavior → reflection repair
+2026-12-12 17:40:41,824 [INFO] [Orchestrator] [f5eefd48] [verification] C did not match on every input; starting a second, independent lift...
+INFO:     127.0.0.1:42174 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:40:54,137 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 1: behavior → reflection repair
+INFO:     127.0.0.1:56852 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:41:05,742 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 2: compile → reflection repair
+INFO:     127.0.0.1:37688 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:41:19,879 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 3: compile → reflection repair
+INFO:     127.0.0.1:34378 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:41:34,211 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 4: behavior → reflection repair
+INFO:     127.0.0.1:42832 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:41:43,913 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 5: compile → reflection repair
+INFO:     127.0.0.1:47894 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:41:51,485 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 6: warnings → reflection repair
+INFO:     127.0.0.1:43536 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:42:06,010 [INFO] [Orchestrator] [f5eefd48] [verification] [C] attempt 7: warnings → reflection repair
+2026-12-12 17:42:06,011 [INFO] [Orchestrator] [f5eefd48] [verification] Translating the verified C into cpp, python...
+INFO:     127.0.0.1:58224 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:42:18,649 [INFO] [Orchestrator] [f5eefd48] [verification] [CPP] attempt 1: passed ✓
+2026-12-12 17:42:18,716 [INFO] [Orchestrator] [f5eefd48] [verification] [PYTHON] attempt 1: passed ✓
+2026-12-12 17:42:18,717 [INFO] [Orchestrator] [f5eefd48] [verification] C: ✓ compile / ✓ behaviour (7 att.), CPP: ✓ compile / ✓ behaviour (1 att.), PYTHON: ✓ compile / ✓ behaviour (1 att.)
+2026-12-12 17:42:18,717 [INFO] [Orchestrator] [f5eefd48] [context_analysis] Understanding what the program does and recommending dataset topics...
+INFO:     127.0.0.1:46356 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:42:25,168 [INFO] [Orchestrator] [f5eefd48] [context_analysis] The grade_analyzer program reads student scores, calculates the average score, determines letter grades for each student, identifies the highest and lowest scores, sorts the scores in descending order, and prints out the results.
+2026-12-12 17:42:25,168 [INFO] [Orchestrator] [f5eefd48] [knowledge_acquisition] Collecting knowledge from uploads, URLs and DuckDuckGo search...
+2026-12-12 17:42:25,175 [INFO] [Orchestrator] [f5eefd48] [knowledge_acquisition] DuckDuckGo: “quicksort implementation in C”
+INFO:     127.0.0.1:50454 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:42:28,224 [INFO] [Orchestrator] [f5eefd48] [knowledge_acquisition] “quicksort implementation in C” → 2 page(s) scraped
+2026-12-12 17:42:28,224 [INFO] [Orchestrator] [f5eefd48] [knowledge_acquisition] DuckDuckGo: “C language input validation best practices”
+INFO:     127.0.0.1:50454 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:42:31,715 [INFO] [Orchestrator] [f5eefd48] [knowledge_acquisition] “C language input validation best practices” → 2 page(s) scraped
+2026-12-12 17:42:31,715 [INFO] [Orchestrator] [f5eefd48] [knowledge_acquisition] Acquired 4 source(s), 97,273 chars of knowledge.
+2026-12-12 17:42:31,715 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] Building grounded pairs from verified artifacts...
+2026-12-12 17:42:31,754 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] 51 grounded pairs. Generating 16 code-analysis pairs...
+INFO:     127.0.0.1:50454 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:42:55,358 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] Knowledge pairs 5/40
+INFO:     127.0.0.1:41048 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:43:01,127 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] Knowledge pairs 10/40
+INFO:     127.0.0.1:41074 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:43:04,656 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] Knowledge pairs 15/40
+INFO:     127.0.0.1:41074 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:43:10,346 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] Knowledge pairs 20/40
+INFO:     127.0.0.1:46598 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:43:16,092 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] Knowledge pairs 25/40
+INFO:     127.0.0.1:51256 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:43:21,713 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] Knowledge pairs 30/40
+INFO:     127.0.0.1:51276 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:43:25,949 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] Knowledge pairs 35/40
+INFO:     127.0.0.1:51276 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:43:30,099 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] Knowledge pairs 40/40
+2026-12-12 17:43:30,106 [INFO] [Orchestrator] [f5eefd48] [dataset_synthesis] Synthesized 107 raw pairs: 51 grounded, 16 code, 40 knowledge
+2026-12-12 17:43:30,106 [INFO] [Orchestrator] [f5eefd48] [dataset_validation] Validating schema, removing empties/duplicates, measuring token lengths...
+2026-12-12 17:43:30,108 [INFO] [Orchestrator] [f5eefd48] [dataset_validation] 107/107 pairs kept (quality 100.0%), ~41,048 tokens.
+2026-12-12 17:43:30,108 [INFO] [Orchestrator] [f5eefd48] [rag_indexing] Embedding (nomic-embed-text) and quantizing into a 4-bit Turbovec index...
+INFO:     127.0.0.1:51276 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:43:32,767 [INFO] [Orchestrator] [f5eefd48] [rag_indexing] Indexed 81 chunks · 8.0× smaller than FP32 · probe latency 29.18 ms.
+2026-12-12 17:43:32,767 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Waiting for GPU, then Zero-OOM profiling for use-case “general coding assistant”...
+INFO:     127.0.0.1:51276 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:43:43,392 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Tier 2 · 8–12GB Balanced · NVIDIA GeForce RTX 4070 (10.9/11.59 GB free) → unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit, seq 2048, batch 2×4
+2026-12-12 17:43:43,393 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] sizing: {"time": 1797077623.3933256, "samples": 107, "effective_batch": 8, "epochs": 3, "max_steps": 42}
+INFO:     127.0.0.1:35828 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:43:48,918 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Loading unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit in 4-bit (first run downloads weights)...
+INFO:     127.0.0.1:51852 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:45:17,039 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Base model loaded in 88.1s
+INFO:     127.0.0.1:37254 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:45:25,536 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] eval: {"time": 1797077725.5360363, "phase": "before", "loss": 0.561}
+INFO:     127.0.0.1:58868 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:45:42,517 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 1/42 · loss 0.6594 · VRAM 7.53 GB
+INFO:     127.0.0.1:56544 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:45:47,548 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 2/42 · loss 0.6444 · VRAM 8.04 GB
+INFO:     127.0.0.1:43494 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:45:50,119 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 3/42 · loss 0.8181 · VRAM 8.04 GB
+INFO:     127.0.0.1:43494 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:45:53,345 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 4/42 · loss 0.7014 · VRAM 8.09 GB
+INFO:     127.0.0.1:43494 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:45:58,978 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 5/42 · loss 0.545 · VRAM 8.12 GB
+INFO:     127.0.0.1:42152 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:03,412 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 6/42 · loss 0.4615 · VRAM 8.12 GB
+INFO:     127.0.0.1:42152 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:10,522 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 7/42 · loss 0.4721 · VRAM 8.12 GB
+INFO:     127.0.0.1:45706 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:15,065 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 8/42 · loss 0.4877 · VRAM 8.12 GB
+INFO:     127.0.0.1:45706 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:20,275 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 9/42 · loss 0.4181 · VRAM 8.12 GB
+INFO:     127.0.0.1:44268 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:23,731 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 10/42 · loss 0.4772 · VRAM 8.12 GB
+INFO:     127.0.0.1:44268 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:25,629 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 11/42 · loss 0.5737 · VRAM 8.12 GB
+INFO:     127.0.0.1:44268 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:28,147 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 12/42 · loss 0.4302 · VRAM 8.12 GB
+INFO:     127.0.0.1:44268 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:30,927 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 13/42 · loss 0.4155 · VRAM 8.12 GB
+INFO:     127.0.0.1:44268 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:40,299 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 14/42 · loss 0.3634 · VRAM 8.12 GB
+INFO:     127.0.0.1:44472 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:42,818 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 15/42 · loss 0.3465 · VRAM 8.12 GB
+INFO:     127.0.0.1:44472 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:44,651 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 16/42 · loss 0.4653 · VRAM 8.12 GB
+INFO:     127.0.0.1:44472 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:50,030 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 17/42 · loss 0.2762 · VRAM 8.12 GB
+INFO:     127.0.0.1:59972 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:55,113 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 18/42 · loss 0.2456 · VRAM 8.12 GB
+INFO:     127.0.0.1:38606 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:46:59,826 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 19/42 · loss 0.218 · VRAM 8.12 GB
+INFO:     127.0.0.1:38606 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:02,944 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 20/42 · loss 0.2164 · VRAM 8.12 GB
+INFO:     127.0.0.1:38606 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:06,603 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 21/42 · loss 0.2027 · VRAM 8.12 GB
+INFO:     127.0.0.1:38606 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:12,658 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 22/42 · loss 0.178 · VRAM 8.12 GB
+INFO:     127.0.0.1:46444 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:15,299 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 23/42 · loss 0.2222 · VRAM 8.12 GB
+INFO:     127.0.0.1:46444 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:19,122 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 24/42 · loss 0.1886 · VRAM 8.12 GB
+INFO:     127.0.0.1:46444 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:24,297 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 25/42 · loss 0.1525 · VRAM 8.12 GB
+INFO:     127.0.0.1:47524 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:26,785 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 26/42 · loss 0.2041 · VRAM 8.12 GB
+INFO:     127.0.0.1:47524 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:31,845 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 27/42 · loss 0.1218 · VRAM 8.12 GB
+INFO:     127.0.0.1:46136 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:33,897 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 28/42 · loss 0.1247 · VRAM 8.12 GB
+INFO:     127.0.0.1:46136 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:38,493 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 29/42 · loss 0.21 · VRAM 8.12 GB
+INFO:     127.0.0.1:46136 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:43,514 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 30/42 · loss 0.1186 · VRAM 8.12 GB
+INFO:     127.0.0.1:60354 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:47,539 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 31/42 · loss 0.1515 · VRAM 8.12 GB
+INFO:     127.0.0.1:60354 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:51,392 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 32/42 · loss 0.1736 · VRAM 8.12 GB
+INFO:     127.0.0.1:60354 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:47:54,631 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 33/42 · loss 0.1589 · VRAM 8.12 GB
+INFO:     127.0.0.1:60354 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:00,863 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 34/42 · loss 0.1074 · VRAM 8.12 GB
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:04,807 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 35/42 · loss 0.1151 · VRAM 8.12 GB
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:08,970 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 36/42 · loss 0.1028 · VRAM 8.12 GB
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:13,159 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 37/42 · loss 0.1137 · VRAM 8.13 GB
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:16,835 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 38/42 · loss 0.1552 · VRAM 8.13 GB
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:20,222 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 39/42 · loss 0.1365 · VRAM 8.13 GB
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:22,209 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 40/42 · loss 0.2023 · VRAM 8.13 GB
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:26,415 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 41/42 · loss 0.1344 · VRAM 8.13 GB
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:27,521 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Step 42/42 · loss 0.279 · VRAM 8.13 GB
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:29,324 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] adapter: {"time": 1797077909.3246317, "validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit", "target_modules": ["
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:33,991 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] eval: {"time": 1797077913.991658, "phase": "after", "loss": 0.154}
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:38,219 [INFO] [Orchestrator] [f5eefd48] [adaptive_training] Trained 42 steps in 181.3s on unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit · peak VRAM 8.13 GB.
+2026-12-12 17:48:38,226 [INFO] [Orchestrator] [f5eefd48] [model_evaluation] Validating adapter tensors and comparing loss before/after training...
+2026-12-12 17:48:38,226 [INFO] [Orchestrator] [f5eefd48] [model_evaluation] Adapter valid (392 tensors, LoRA-B trained 196/196); loss 0.561 → 0.154 (72.5% better).
+2026-12-12 17:48:38,226 [INFO] [Orchestrator] [f5eefd48] [packaging] Assembling sources, tests, adapter, dataset, RAG and service into a ZIP...
+INFO:     127.0.0.1:41490 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK
+2026-12-12 17:48:45,474 [INFO] [Orchestrator] [f5eefd48] [packaging] Package ready: grade_analyzer_augmented_software_package.zip (152.0 MB, 28 files) in 570.1s.
+INFO:     127.0.0.1:35070 - "GET /api/pipeline/status/f5eefd48 HTTP/1.1" 200 OK

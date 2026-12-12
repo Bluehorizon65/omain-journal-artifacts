@@ -1,0 +1,17 @@
+a,b,only_a,only_b,n,p
+omain,llm4d_ref6p7b4bit,0,318,653,3.745341083753759e-96
+omain,llm4d_end1p3b,6,161,653,3.0536888838142817e-40
+omain,ghidra,3,361,653,4.27839538601529e-103
+omain,omain_fresh,0,0,0,1.0
+omain,llm4d_end6p7b4bit,1,257,653,1.1183838278847306e-75
+omain,zs_Qwen2.5-0.5B-Instruct,28,5,653,6.618769839406013e-05
+omain,llm4d_ref1p3b,1,300,653,1.4825462265199134e-88
+omain,zs_Qwen2.5-Coder-1.5B-Instruct,28,0,653,7.450580596923828e-09
+omain,zs_Qwen2.5-1.5B-Instruct,30,0,653,1.862645149230957e-09
+omain,zs_Qwen2.5-3B-Instruct,28,3,653,4.649162292480469e-06
+omain,zs_Qwen2.5-7B-Instruct_4bit,25,9,653,0.00904118549078703
+omain,zs_Qwen2.5-Coder-7B-Instruct_4bit,15,23,653,0.2558750795433298
+omain,llm4d_end1p3b+omain_repair,6,174,653,5.867140894465317e-44
+omain,ghidra+omain_repair,2,415,653,5.150022518108787e-121
+llm4d_end1p3b,llm4d_end1p3b+omain_repair,0,13,653,0.000244140625
+ghidra,ghidra+omain_repair,0,55,653,5.551115123125783e-17

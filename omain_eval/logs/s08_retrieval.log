@@ -1,0 +1,12 @@
+fatal: unable to access 'https://github.com/openssl/openssl/': gnutls_handshake() failed: The TLS connection was non-properly terminated.
+fatal: unable to access 'https://github.com/torvalds/linux/': SSL: certificate subject name (*.karunya.edu) does not match target host name 'github.com'
+functions 27868
+Traceback (most recent call last):
+  File "$REPO/omain_eval/scripts/retrieval_bench.py", line 9, in <module>
+    assert len(funcs) >= need, f"need {need} functions, have {len(funcs)}"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: need 51000 functions, have 27868
+functions 724743
+1000 [{'size': 1000, 'method': 'flat_fp32', 'recall10': 1.0, 'p50_us': np.float64(2999.894495587796), 'p95_us': np.float64(3007.3175570578314), 'bytes': 3072000, 'build_s': 0}, {'size': 1000, 'method': 'scalar4bit_ref', 'recall10': 0.9053000000000002, 'p50_us': np.float64(2990.1960006100126), 'p95_us': np.float64(3004.594403319061), 'bytes': 390144, 'build_s': 0.0025920000043697655}]
+10000 [{'size': 10000, 'method': 'flat_fp32', 'recall10': 1.0, 'p50_us': np.float64(292.98850131453946), 'p95_us': np.float64(355.5234434315933), 'bytes': 30720000, 'build_s': 0}, {'size': 10000, 'method': 'scalar4bit_ref', 'recall10': 0.8829000000000002, 'p50_us': np.float64(13528.643001336604), 'p95_us': np.float64(15906.283193180569), 'bytes': 3846144, 'build_s': 0.024089315003948286}]
+50000 [{'size': 50000, 'method': 'flat_fp32', 'recall10': 1.0, 'p50_us': np.float64(6121.3814915390685), 'p95_us': np.float64(7484.241604106501), 'bytes': 153600000, 'build_s': 0}, {'size': 50000, 'method': 'scalar4bit_ref', 'recall10': 0.9076000000000002, 'p50_us': np.float64(112517.9930095328), 'p95_us': np.float64(119621.17405491881), 'bytes': 19206144, 'build_s': 0.16532623099919874}]

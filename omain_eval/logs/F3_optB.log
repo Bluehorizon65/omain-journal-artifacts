@@ -1,0 +1,166 @@
+2026-12-09 09:47:53,835 [INFO] [PipelineClient] Analysis: 11 functions, 2 user, 0 PLT imports, 0 literals.
+2026-12-09 09:47:53,845 [INFO] [PipelineClient] Using native standalone decompiler (CFG-structured pseudo-C).
+2026-12-09 09:48:00,478 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:03,677 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:06,586 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:09,824 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:11,286 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:13,410 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:13,427 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:48:15,740 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:17,609 [INFO] [PipelineClient] Reflection repair for C99 (attempt 4)
+2026-12-09 09:48:20,026 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:20,027 [INFO] [PipelineClient] Reflection repair for C99 (attempt 4)
+2026-12-09 09:48:22,129 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:23,243 [INFO] [PipelineClient] Reflection repair for C99 (attempt 5)
+2026-12-09 09:48:25,344 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:25,344 [INFO] [PipelineClient] Reflection repair for C99 (attempt 5)
+2026-12-09 09:48:27,442 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:28,886 [INFO] [PipelineClient] Reflection repair for C99 (attempt 6)
+2026-12-09 09:48:30,982 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:30,982 [INFO] [PipelineClient] Reflection repair for C99 (attempt 6)
+2026-12-09 09:48:33,083 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:35,854 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:38,307 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:39,758 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:41,664 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:41,682 [INFO] [PipelineClient] Reflection repair for C99 (attempt 2)
+2026-12-09 09:48:43,795 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:43,803 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:48:45,890 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:45,900 [INFO] [PipelineClient] Reflection repair for C99 (attempt 4)
+2026-12-09 09:48:47,887 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:47,917 [INFO] [PipelineClient] Reflection repair for C99 (attempt 5)
+2026-12-09 09:48:49,931 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:49,931 [INFO] [PipelineClient] Reflection repair for C99 (attempt 5)
+2026-12-09 09:48:51,859 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:51,884 [INFO] [PipelineClient] Reflection repair for C99 (attempt 6)
+2026-12-09 09:48:53,814 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:53,814 [INFO] [PipelineClient] Reflection repair for C99 (attempt 6)
+2026-12-09 09:48:55,654 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:48:55,734 [INFO] [PipelineClient] Analysis: 16 functions, 2 user, 5 PLT imports, 0 literals.
+2026-12-09 09:48:55,744 [INFO] [PipelineClient] Using native standalone decompiler (CFG-structured pseudo-C).
+2026-12-09 09:48:57,956 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:01,010 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:01,092 [INFO] [PipelineClient] Analysis: 11 functions, 2 user, 0 PLT imports, 0 literals.
+2026-12-09 09:49:01,106 [INFO] [PipelineClient] Using native standalone decompiler (CFG-structured pseudo-C).
+2026-12-09 09:49:01,508 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:02,383 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:02,809 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:03,413 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:03,440 [INFO] [PipelineClient] Reflection repair for C99 (attempt 2)
+2026-12-09 09:49:04,151 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:04,180 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:49:04,797 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:04,822 [INFO] [PipelineClient] Reflection repair for C99 (attempt 4)
+2026-12-09 09:49:05,436 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:05,464 [INFO] [PipelineClient] Reflection repair for C99 (attempt 5)
+2026-12-09 09:49:06,076 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:06,103 [INFO] [PipelineClient] Reflection repair for C99 (attempt 6)
+2026-12-09 09:49:06,717 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:06,785 [INFO] [PipelineClient] Analysis: 11 functions, 2 user, 0 PLT imports, 0 literals.
+2026-12-09 09:49:06,795 [INFO] [PipelineClient] Using native standalone decompiler (CFG-structured pseudo-C).
+2026-12-09 09:49:07,841 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:10,401 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:11,672 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:15,088 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:16,528 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:20,164 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:20,194 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:49:23,987 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:24,061 [INFO] [PipelineClient] Analysis: 11 functions, 2 user, 0 PLT imports, 0 literals.
+2026-12-09 09:49:24,074 [INFO] [PipelineClient] Using native standalone decompiler (CFG-structured pseudo-C).
+2026-12-09 09:49:25,755 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:28,438 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:30,043 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:32,764 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:33,687 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:35,390 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:35,421 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:49:37,269 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:37,343 [INFO] [PipelineClient] Analysis: 12 functions, 2 user, 1 PLT imports, 0 literals.
+2026-12-09 09:49:37,357 [INFO] [PipelineClient] Using native standalone decompiler (CFG-structured pseudo-C).
+2026-12-09 09:49:39,453 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:42,981 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:43,016 [INFO] [PipelineClient] Reflection repair for C99 (attempt 1)
+2026-12-09 09:49:46,813 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:46,844 [INFO] [PipelineClient] Reflection repair for C99 (attempt 2)
+2026-12-09 09:49:50,547 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:50,547 [INFO] [PipelineClient] Reflection repair for C99 (attempt 2)
+2026-12-09 09:49:54,140 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:54,176 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:49:57,882 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:49:57,882 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:50:01,485 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:01,521 [INFO] [PipelineClient] Reflection repair for C99 (attempt 4)
+2026-12-09 09:50:05,230 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:05,231 [INFO] [PipelineClient] Reflection repair for C99 (attempt 4)
+2026-12-09 09:50:08,595 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:08,627 [INFO] [PipelineClient] Reflection repair for C99 (attempt 5)
+2026-12-09 09:50:12,331 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:12,363 [INFO] [PipelineClient] Reflection repair for C99 (attempt 6)
+2026-12-09 09:50:16,076 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:16,076 [INFO] [PipelineClient] Reflection repair for C99 (attempt 6)
+2026-12-09 09:50:19,672 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:19,746 [INFO] [PipelineClient] Analysis: 12 functions, 2 user, 1 PLT imports, 0 literals.
+2026-12-09 09:50:19,760 [INFO] [PipelineClient] Using native standalone decompiler (CFG-structured pseudo-C).
+2026-12-09 09:50:22,255 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:25,676 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:25,746 [INFO] [PipelineClient] Analysis: 13 functions, 2 user, 2 PLT imports, 0 literals.
+2026-12-09 09:50:25,758 [INFO] [PipelineClient] Using native standalone decompiler (CFG-structured pseudo-C).
+2026-12-09 09:50:27,710 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:30,762 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:30,793 [INFO] [PipelineClient] Reflection repair for C99 (attempt 1)
+2026-12-09 09:50:34,087 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:34,087 [INFO] [PipelineClient] Reflection repair for C99 (attempt 1)
+2026-12-09 09:50:37,324 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:37,360 [INFO] [PipelineClient] Reflection repair for C99 (attempt 2)
+2026-12-09 09:50:40,759 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:40,759 [INFO] [PipelineClient] Reflection repair for C99 (attempt 2)
+2026-12-09 09:50:44,039 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:44,074 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:50:47,477 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:47,478 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:50:50,753 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:50,789 [INFO] [PipelineClient] Reflection repair for C99 (attempt 4)
+2026-12-09 09:50:54,211 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:54,211 [INFO] [PipelineClient] Reflection repair for C99 (attempt 4)
+2026-12-09 09:50:57,507 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:50:57,538 [INFO] [PipelineClient] Reflection repair for C99 (attempt 5)
+2026-12-09 09:51:00,951 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:00,951 [INFO] [PipelineClient] Reflection repair for C99 (attempt 5)
+2026-12-09 09:51:04,235 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:04,266 [INFO] [PipelineClient] Reflection repair for C99 (attempt 6)
+2026-12-09 09:51:07,757 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:07,829 [INFO] [PipelineClient] Analysis: 11 functions, 2 user, 0 PLT imports, 0 literals.
+2026-12-09 09:51:07,839 [INFO] [PipelineClient] Using native standalone decompiler (CFG-structured pseudo-C).
+2026-12-09 09:51:08,889 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:10,808 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:11,725 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:13,183 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:14,032 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:15,720 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:15,756 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:51:17,674 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:17,674 [INFO] [PipelineClient] Reflection repair for C99 (attempt 3)
+2026-12-09 09:51:19,307 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:19,337 [INFO] [PipelineClient] Reflection repair for C99 (attempt 4)
+2026-12-09 09:51:20,973 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:20,973 [INFO] [PipelineClient] Reflection repair for C99 (attempt 4)
+2026-12-09 09:51:22,600 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:22,629 [INFO] [PipelineClient] Reflection repair for C99 (attempt 5)
+2026-12-09 09:51:24,260 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:24,260 [INFO] [PipelineClient] Reflection repair for C99 (attempt 5)
+2026-12-09 09:51:25,884 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:25,909 [INFO] [PipelineClient] Reflection repair for C99 (attempt 6)
+2026-12-09 09:51:27,541 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:27,541 [INFO] [PipelineClient] Reflection repair for C99 (attempt 6)
+2026-12-09 09:51:29,429 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:30,536 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:33,182 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:33,259 [INFO] [PipelineClient] Analysis: 12 functions, 2 user, 1 PLT imports, 0 literals.
+2026-12-09 09:51:33,269 [INFO] [PipelineClient] Using native standalone decompiler (CFG-structured pseudo-C).
+2026-12-09 09:51:34,381 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:36,546 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:37,591 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-09 09:51:38,919 [INFO] [PipelineClient] HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"

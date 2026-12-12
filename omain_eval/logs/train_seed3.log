@@ -1,0 +1,109 @@
+W1210 09:55:31.719000 2213427 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 09:55:31.734000 2213427 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: xformers does not load with torch 2.14.1+cu130, using PyTorch attention (UNSLOTH_ENABLE_LOGGING=1 for the fix).
+🦥 Unsloth Zoo will now patch everything to make training faster!
+[train_seeded] seed=3
+{"event": "profile", "time": 1796876734.411891, "profile": {"gpu_detected": true, "gpu_name": "NVIDIA GeForce RTX 4070", "vram_gb": 11.59, "free_vram_gb": 11.17, "max_seq_length": 2048, "batch_size": 2, "gradient_accumulation_steps": 4, "optimizer": "adamw_8bit", "target_base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "profile_tier": "Tier 2 \u00b7 8\u201312GB Balanced", "guard_notes": []}}
+{"event": "sizing", "time": 1796876734.4125745, "samples": 95, "effective_batch": 8, "epochs": 3, "max_steps": 36}
+{"event": "log", "time": 1796876734.412615, "message": "Loading $HOME/omain_models/qwen2.5-3b-instruct in 4-bit (first run downloads weights)..."}
+==((====))==  Unsloth 2026.11.13: Fast Qwen2 patching. Transformers: 5.17.0.
+   \\   /|    NVIDIA GeForce RTX 4070. Num GPUs = 1. Max memory: 11.588 GB. Platform: Linux.
+O^O/ \_/ \    Torch: 2.14.1+cu130. CUDA: 8.9. CUDA Toolkit: 13.0. Triton: 3.8.0
+\        /    Bfloat16 = TRUE. FA [Xformers = None. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:00<02:08,  3.36it/s]Loading weights:   7%|▋         | 29/434 [00:00<00:04, 91.97it/s]Loading weights:  18%|█▊        | 77/434 [00:00<00:01, 212.43it/s]Loading weights:  25%|██▍       | 108/434 [00:00<00:01, 229.46it/s]Loading weights:  37%|███▋      | 159/434 [00:00<00:00, 310.96it/s]Loading weights:  48%|████▊     | 209/434 [00:00<00:00, 362.26it/s]Loading weights:  62%|██████▏   | 267/434 [00:00<00:00, 420.94it/s]Loading weights:  73%|███████▎  | 317/434 [00:01<00:00, 437.65it/s]Loading weights:  87%|████████▋ | 376/434 [00:01<00:00, 474.79it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 350.07it/s]
+{"event": "log", "time": 1796876737.2851744, "message": "Base model loaded in 2.9s"}
+Unsloth 2026.11.13 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+Unsloth: compiling each transformer block as one region (Qwen2DecoderLayer).
+{"event": "eval", "time": 1796876742.776846, "phase": "before", "loss": 0.8182}
+Unsloth: Tokenizing ["text"]:   0%|          | 0/95 [00:00<?, ? examples/s]Unsloth: Tokenizing ["text"]: 100%|██████████| 95/95 [00:00<00:00, 1680.59 examples/s]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 95 | Num Epochs = 3 | Total steps = 36
+O^O/ \_/ \    Batch size per device = 2 | Gradient accumulation steps = 4
+\        /    Data Parallel GPUs = 1 | Total batch size (2 x 4 x 1) = 8
+ "-____-"     Trainable parameters = 29,933,568 of 3,115,872,256 (0.96% trained)
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+  0%|          | 0/36 [00:00<?, ?it/s]  3%|▎         | 1/36 [00:05<03:03,  5.25s/it]Unsloth: Will smartly offload gradients to save VRAM!
+Unsloth: gradient checkpointing skips the recompute of decoder layers whose activations fit in free VRAM (UNSLOTH_GC_KEEP_LAYERS = 0 turns this off).
+{"event": "step", "time": 1796876750.0874996, "step": 1, "max_steps": 36, "loss": 0.9376, "lr": 0.0, "grad_norm": 1.3807227611541748, "vram_gb": 6.98}
+                                                3%|▎         | 1/36 [00:05<03:03,  5.25s/it]  6%|▌         | 2/36 [00:06<01:47,  3.16s/it]{'loss': '0.9376', 'grad_norm': '1.381', 'learning_rate': '0', 'epoch': '0.08333'}
+{"event": "step", "time": 1796876751.8107486, "step": 2, "max_steps": 36, "loss": 0.925, "lr": 6.666666666666667e-05, "grad_norm": 1.301762342453003, "vram_gb": 6.98}
+                                                6%|▌         | 2/36 [00:06<01:47,  3.16s/it]  8%|▊         | 3/36 [00:08<01:21,  2.46s/it]{'loss': '0.925', 'grad_norm': '1.302', 'learning_rate': '6.667e-05', 'epoch': '0.1667'}
+{"event": "step", "time": 1796876753.425237, "step": 3, "max_steps": 36, "loss": 0.886, "lr": 0.00013333333333333334, "grad_norm": 0.9079750180244446, "vram_gb": 6.98}
+                                                8%|▊         | 3/36 [00:08<01:21,  2.46s/it] 11%|█         | 4/36 [00:09<01:04,  2.02s/it]{'loss': '0.886', 'grad_norm': '0.908', 'learning_rate': '0.0001333', 'epoch': '0.25'}
+{"event": "step", "time": 1796876754.7808294, "step": 4, "max_steps": 36, "loss": 0.7815, "lr": 0.0002, "grad_norm": 0.708196222782135, "vram_gb": 6.98}
+                                               11%|█         | 4/36 [00:09<01:04,  2.02s/it] 14%|█▍        | 5/36 [00:11<01:03,  2.04s/it]{'loss': '0.7815', 'grad_norm': '0.7082', 'learning_rate': '0.0002', 'epoch': '0.3333'}
+{"event": "step", "time": 1796876756.8763025, "step": 5, "max_steps": 36, "loss": 0.6616, "lr": 0.00019393939393939395, "grad_norm": 0.47904860973358154, "vram_gb": 7.06}
+                                               14%|█▍        | 5/36 [00:12<01:03,  2.04s/it] 17%|█▋        | 6/36 [00:14<01:06,  2.23s/it]{'loss': '0.6616', 'grad_norm': '0.479', 'learning_rate': '0.0001939', 'epoch': '0.4167'}
+{"event": "step", "time": 1796876759.47194, "step": 6, "max_steps": 36, "loss": 0.6039, "lr": 0.0001878787878787879, "grad_norm": 0.27590569853782654, "vram_gb": 7.08}
+                                               17%|█▋        | 6/36 [00:14<01:06,  2.23s/it] 19%|█▉        | 7/36 [00:16<01:02,  2.15s/it]{'loss': '0.6039', 'grad_norm': '0.2759', 'learning_rate': '0.0001879', 'epoch': '0.5'}
+{"event": "step", "time": 1796876761.4606206, "step": 7, "max_steps": 36, "loss": 0.5696, "lr": 0.00018181818181818183, "grad_norm": 0.22503826022148132, "vram_gb": 7.08}
+                                               19%|█▉        | 7/36 [00:16<01:02,  2.15s/it] 22%|██▏       | 8/36 [00:18<00:54,  1.93s/it]{'loss': '0.5696', 'grad_norm': '0.225', 'learning_rate': '0.0001818', 'epoch': '0.5833'}
+{"event": "step", "time": 1796876762.8851938, "step": 8, "max_steps": 36, "loss": 0.6391, "lr": 0.00017575757575757578, "grad_norm": 0.31967893242836, "vram_gb": 7.08}
+                                               22%|██▏       | 8/36 [00:18<00:54,  1.93s/it] 25%|██▌       | 9/36 [00:19<00:47,  1.77s/it]{'loss': '0.6391', 'grad_norm': '0.3197', 'learning_rate': '0.0001758', 'epoch': '0.6667'}
+{"event": "step", "time": 1796876764.3169043, "step": 9, "max_steps": 36, "loss": 0.5994, "lr": 0.00016969696969696972, "grad_norm": 0.28247129917144775, "vram_gb": 7.08}
+                                               25%|██▌       | 9/36 [00:19<00:47,  1.77s/it] 28%|██▊       | 10/36 [00:21<00:47,  1.84s/it]{'loss': '0.5994', 'grad_norm': '0.2825', 'learning_rate': '0.0001697', 'epoch': '0.75'}
+{"event": "step", "time": 1796876766.3416743, "step": 10, "max_steps": 36, "loss": 0.5741, "lr": 0.00016363636363636366, "grad_norm": 0.22781692445278168, "vram_gb": 7.08}
+                                                28%|██▊       | 10/36 [00:21<00:47,  1.84s/it] 31%|███       | 11/36 [00:22<00:41,  1.66s/it]{'loss': '0.5741', 'grad_norm': '0.2278', 'learning_rate': '0.0001636', 'epoch': '0.8333'}
+{"event": "step", "time": 1796876767.564592, "step": 11, "max_steps": 36, "loss": 0.6687, "lr": 0.00015757575757575757, "grad_norm": 0.32627326250076294, "vram_gb": 7.08}
+                                                31%|███       | 11/36 [00:22<00:41,  1.66s/it] 33%|███▎      | 12/36 [00:26<00:56,  2.36s/it]{'loss': '0.6687', 'grad_norm': '0.3263', 'learning_rate': '0.0001576', 'epoch': '0.9167'}
+{"event": "step", "time": 1796876771.5086808, "step": 12, "max_steps": 36, "loss": 0.5179, "lr": 0.00015151515151515152, "grad_norm": 0.21575339138507843, "vram_gb": 7.08}
+                                                33%|███▎      | 12/36 [00:26<00:56,  2.36s/it] 36%|███▌      | 13/36 [00:28<00:51,  2.23s/it]{'loss': '0.5179', 'grad_norm': '0.2158', 'learning_rate': '0.0001515', 'epoch': '1'}
+{"event": "step", "time": 1796876773.4543521, "step": 13, "max_steps": 36, "loss": 0.4488, "lr": 0.00014545454545454546, "grad_norm": 0.19308502972126007, "vram_gb": 7.08}
+                                                36%|███▌      | 13/36 [00:28<00:51,  2.23s/it] 39%|███▉      | 14/36 [00:30<00:46,  2.11s/it]{'loss': '0.4488', 'grad_norm': '0.1931', 'learning_rate': '0.0001455', 'epoch': '1.083'}
+{"event": "step", "time": 1796876775.2979019, "step": 14, "max_steps": 36, "loss": 0.4339, "lr": 0.0001393939393939394, "grad_norm": 0.20745982229709625, "vram_gb": 7.08}
+                                                39%|███▉      | 14/36 [00:30<00:46,  2.11s/it] 42%|████▏     | 15/36 [00:32<00:42,  2.02s/it]{'loss': '0.4339', 'grad_norm': '0.2075', 'learning_rate': '0.0001394', 'epoch': '1.167'}
+{"event": "step", "time": 1796876777.0603552, "step": 15, "max_steps": 36, "loss": 0.4407, "lr": 0.00013333333333333334, "grad_norm": 0.19307217001914978, "vram_gb": 7.08}
+                                                42%|████▏     | 15/36 [00:32<00:42,  2.02s/it] 44%|████▍     | 16/36 [00:33<00:36,  1.81s/it]{'loss': '0.4407', 'grad_norm': '0.1931', 'learning_rate': '0.0001333', 'epoch': '1.25'}
+{"event": "step", "time": 1796876778.4345253, "step": 16, "max_steps": 36, "loss": 0.4678, "lr": 0.00012727272727272728, "grad_norm": 0.21793289482593536, "vram_gb": 7.08}
+                                                44%|████▍     | 16/36 [00:33<00:36,  1.81s/it] 47%|████▋     | 17/36 [00:35<00:35,  1.85s/it]{'loss': '0.4678', 'grad_norm': '0.2179', 'learning_rate': '0.0001273', 'epoch': '1.333'}
+{"event": "step", "time": 1796876780.3555384, "step": 17, "max_steps": 36, "loss": 0.3449, "lr": 0.00012121212121212122, "grad_norm": 0.26789358258247375, "vram_gb": 7.08}
+                                                47%|████▋     | 17/36 [00:35<00:35,  1.85s/it] 50%|█████     | 18/36 [00:36<00:30,  1.68s/it]{'loss': '0.3449', 'grad_norm': '0.2679', 'learning_rate': '0.0001212', 'epoch': '1.417'}
+{"event": "step", "time": 1796876781.6603749, "step": 18, "max_steps": 36, "loss": 0.45, "lr": 0.00011515151515151516, "grad_norm": 0.25334304571151733, "vram_gb": 7.08}
+                                                50%|█████     | 18/36 [00:36<00:30,  1.68s/it] 53%|█████▎    | 19/36 [00:39<00:31,  1.84s/it]{'loss': '0.45', 'grad_norm': '0.2533', 'learning_rate': '0.0001152', 'epoch': '1.5'}
+{"event": "step", "time": 1796876783.8671465, "step": 19, "max_steps": 36, "loss": 0.3054, "lr": 0.00010909090909090909, "grad_norm": 0.20740710198879242, "vram_gb": 7.08}
+                                                53%|█████▎    | 19/36 [00:39<00:31,  1.84s/it] 56%|█████▌    | 20/36 [00:40<00:27,  1.71s/it]{'loss': '0.3054', 'grad_norm': '0.2074', 'learning_rate': '0.0001091', 'epoch': '1.583'}
+{"event": "step", "time": 1796876785.2890463, "step": 20, "max_steps": 36, "loss": 0.3652, "lr": 0.00010303030303030303, "grad_norm": 0.2821340560913086, "vram_gb": 7.08}
+                                                56%|█████▌    | 20/36 [00:40<00:27,  1.71s/it] 58%|█████▊    | 21/36 [00:42<00:26,  1.76s/it]{'loss': '0.3652', 'grad_norm': '0.2821', 'learning_rate': '0.000103', 'epoch': '1.667'}
+{"event": "step", "time": 1796876787.142558, "step": 21, "max_steps": 36, "loss": 0.3312, "lr": 9.696969696969698e-05, "grad_norm": 0.26305752992630005, "vram_gb": 7.08}
+                                                58%|█████▊    | 21/36 [00:42<00:26,  1.76s/it] 61%|██████    | 22/36 [00:44<00:27,  1.98s/it]{'loss': '0.3312', 'grad_norm': '0.2631', 'learning_rate': '9.697e-05', 'epoch': '1.75'}
+Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.
+{"event": "step", "time": 1796876789.6317716, "step": 22, "max_steps": 36, "loss": 0.3013, "lr": 9.090909090909092e-05, "grad_norm": 0.2001480758190155, "vram_gb": 7.08}
+                                                61%|██████    | 22/36 [00:44<00:27,  1.98s/it] 64%|██████▍   | 23/36 [00:46<00:25,  1.93s/it]{'loss': '0.3013', 'grad_norm': '0.2001', 'learning_rate': '9.091e-05', 'epoch': '1.833'}
+{"event": "step", "time": 1796876791.4266012, "step": 23, "max_steps": 36, "loss": 0.4019, "lr": 8.484848484848486e-05, "grad_norm": 0.2576056122779846, "vram_gb": 7.08}
+                                                64%|██████▍   | 23/36 [00:46<00:25,  1.93s/it] 67%|██████▋   | 24/36 [00:47<00:19,  1.65s/it]{'loss': '0.4019', 'grad_norm': '0.2576', 'learning_rate': '8.485e-05', 'epoch': '1.917'}
+{"event": "step", "time": 1796876792.445962, "step": 24, "max_steps": 36, "loss": 0.3432, "lr": 7.878787878787879e-05, "grad_norm": 0.35520899295806885, "vram_gb": 7.08}
+                                                67%|██████▋   | 24/36 [00:47<00:19,  1.65s/it] 69%|██████▉   | 25/36 [00:48<00:15,  1.43s/it]{'loss': '0.3432', 'grad_norm': '0.3552', 'learning_rate': '7.879e-05', 'epoch': '2'}
+{"event": "step", "time": 1796876793.3743942, "step": 25, "max_steps": 36, "loss": 0.4272, "lr": 7.272727272727273e-05, "grad_norm": 0.3661932051181793, "vram_gb": 7.08}
+                                                69%|██████▉   | 25/36 [00:48<00:15,  1.43s/it] 72%|███████▏  | 26/36 [00:50<00:16,  1.70s/it]{'loss': '0.4272', 'grad_norm': '0.3662', 'learning_rate': '7.273e-05', 'epoch': '2.083'}
+{"event": "step", "time": 1796876795.6679418, "step": 26, "max_steps": 36, "loss": 0.2255, "lr": 6.666666666666667e-05, "grad_norm": 0.18957962095737457, "vram_gb": 7.08}
+                                                72%|███████▏  | 26/36 [00:50<00:16,  1.70s/it] 75%|███████▌  | 27/36 [00:53<00:16,  1.88s/it]{'loss': '0.2255', 'grad_norm': '0.1896', 'learning_rate': '6.667e-05', 'epoch': '2.167'}
+{"event": "step", "time": 1796876798.0136776, "step": 27, "max_steps": 36, "loss": 0.2112, "lr": 6.060606060606061e-05, "grad_norm": 0.18573281168937683, "vram_gb": 7.08}
+                                                75%|███████▌  | 27/36 [00:53<00:16,  1.88s/it] 78%|███████▊  | 28/36 [00:55<00:15,  1.93s/it]{'loss': '0.2112', 'grad_norm': '0.1857', 'learning_rate': '6.061e-05', 'epoch': '2.25'}
+{"event": "step", "time": 1796876800.063694, "step": 28, "max_steps": 36, "loss": 0.3639, "lr": 5.4545454545454546e-05, "grad_norm": 0.20944596827030182, "vram_gb": 7.08}
+                                                78%|███████▊  | 28/36 [00:55<00:15,  1.93s/it] 81%|████████  | 29/36 [00:56<00:12,  1.83s/it]{'loss': '0.3639', 'grad_norm': '0.2094', 'learning_rate': '5.455e-05', 'epoch': '2.333'}
+{"event": "step", "time": 1796876801.6349375, "step": 29, "max_steps": 36, "loss": 0.2399, "lr": 4.848484848484849e-05, "grad_norm": 0.2210831344127655, "vram_gb": 7.08}
+                                                81%|████████  | 29/36 [00:56<00:12,  1.83s/it] 83%|████████▎ | 30/36 [00:57<00:09,  1.50s/it]{'loss': '0.2399', 'grad_norm': '0.2211', 'learning_rate': '4.848e-05', 'epoch': '2.417'}
+{"event": "step", "time": 1796876802.3498704, "step": 30, "max_steps": 36, "loss": 0.3074, "lr": 4.242424242424243e-05, "grad_norm": 0.35365232825279236, "vram_gb": 7.08}
+                                                83%|████████▎ | 30/36 [00:57<00:09,  1.50s/it] 86%|████████▌ | 31/36 [00:59<00:08,  1.66s/it]{'loss': '0.3074', 'grad_norm': '0.3537', 'learning_rate': '4.242e-05', 'epoch': '2.5'}
+{"event": "step", "time": 1796876804.410459, "step": 31, "max_steps": 36, "loss": 0.1722, "lr": 3.6363636363636364e-05, "grad_norm": 0.17403081059455872, "vram_gb": 7.08}
+                                                86%|████████▌ | 31/36 [00:59<00:08,  1.66s/it] 89%|████████▉ | 32/36 [01:01<00:07,  1.78s/it]{'loss': '0.1722', 'grad_norm': '0.174', 'learning_rate': '3.636e-05', 'epoch': '2.583'}
+{"event": "step", "time": 1796876806.483528, "step": 32, "max_steps": 36, "loss": 0.2107, "lr": 3.0303030303030306e-05, "grad_norm": 0.1845736801624298, "vram_gb": 7.08}
+                                                89%|████████▉ | 32/36 [01:01<00:07,  1.78s/it] 92%|█████████▏| 33/36 [01:03<00:05,  1.83s/it]{'loss': '0.2107', 'grad_norm': '0.1846', 'learning_rate': '3.03e-05', 'epoch': '2.667'}
+{"event": "step", "time": 1796876808.4488986, "step": 33, "max_steps": 36, "loss": 0.1791, "lr": 2.4242424242424244e-05, "grad_norm": 0.1942024976015091, "vram_gb": 7.08}
+                                                92%|█████████▏| 33/36 [01:03<00:05,  1.83s/it] 94%|█████████▍| 34/36 [01:05<00:03,  1.90s/it]{'loss': '0.1791', 'grad_norm': '0.1942', 'learning_rate': '2.424e-05', 'epoch': '2.75'}
+{"event": "step", "time": 1796876810.4937031, "step": 34, "max_steps": 36, "loss": 0.1477, "lr": 1.8181818181818182e-05, "grad_norm": 0.1750701367855072, "vram_gb": 7.08}
+                                                94%|█████████▍| 34/36 [01:05<00:03,  1.90s/it] 97%|█████████▋| 35/36 [01:07<00:01,  1.93s/it]{'loss': '0.1477', 'grad_norm': '0.1751', 'learning_rate': '1.818e-05', 'epoch': '2.833'}
+{"event": "step", "time": 1796876812.4624758, "step": 35, "max_steps": 36, "loss": 0.2052, "lr": 1.2121212121212122e-05, "grad_norm": 0.18535684049129486, "vram_gb": 7.08}
+                                                97%|█████████▋| 35/36 [01:07<00:01,  1.93s/it]100%|██████████| 36/36 [01:08<00:00,  1.64s/it]{'loss': '0.2052', 'grad_norm': '0.1854', 'learning_rate': '1.212e-05', 'epoch': '2.917'}
+{"event": "step", "time": 1796876813.4003935, "step": 36, "max_steps": 36, "loss": 0.2784, "lr": 6.060606060606061e-06, "grad_norm": 0.36325201392173767, "vram_gb": 7.08}
+                                               100%|██████████| 36/36 [01:08<00:00,  1.64s/it]                                               100%|██████████| 36/36 [01:08<00:00,  1.64s/it]100%|██████████| 36/36 [01:08<00:00,  1.90s/it]
+Unsloth: Restored added_tokens_decoder metadata in omain_eval/work/train_seed3/dynamic_lora_adapter/tokenizer_config.json.
+{'loss': '0.2784', 'grad_norm': '0.3633', 'learning_rate': '6.061e-06', 'epoch': '3'}
+{'train_runtime': '68.56', 'train_samples_per_second': '4.2', 'train_steps_per_second': '0.525', 'train_loss': '0.4435', 'epoch': '3'}
+{"event": "adapter", "time": 1796876814.2154489, "validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "target_modules": ["up_proj", "down_proj", "q_proj", "k_proj", "gate_proj", "v_proj", "o_proj"], "tensors": 504, "trainable_params": 29933568, "lora_b_trained": "252/252", "file_bytes": 119801528, "valid": true}}
+{"event": "eval", "time": 1796876816.2054374, "phase": "after", "loss": 0.2554}
+Both `max_new_tokens` (=200) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+{"event": "result", "time": 1796876817.3994522, "result": {"status": "completed", "mode": "unsloth_qlora", "profile": {"gpu_detected": true, "gpu_name": "NVIDIA GeForce RTX 4070", "vram_gb": 11.59, "free_vram_gb": 11.17, "max_seq_length": 2048, "batch_size": 2, "gradient_accumulation_steps": 4, "optimizer": "adamw_8bit", "target_base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "profile_tier": "Tier 2 \u00b7 8\u201312GB Balanced", "guard_notes": []}, "steps_trained": 36, "epochs": 3, "adapter_dir": "omain_eval/work/train_seed3/dynamic_lora_adapter", "dataset_samples": 95, "train_seconds": 70.0, "train_loss": 0.4435, "peak_vram_gb": 7.08, "tokens_per_second": 2729.2, "eval": {"loss_before": 0.8182, "loss_after": 0.2554, "improvement_pct": 68.8, "sample_instruction": "Decompile this x86-64 function `letter_grade` into clean C.", "sample_expected": "char letter_grade(int score) {\n    if (score > 89) return 'A';\n    if (score > 79) return 'B';\n    if (score > 69) return 'C';\n    if (score > 59) return 'D';\n    return 'F';\n}", "sample_generated": "float letter_grade(int score) {\n    if (score <= 59)\n        return 4.0;\n    else if (score <= 89 && score >= 60)\n        return 3.0;\n    else if (score <= 89 && score >= 70)\n        return 2.0;\n    else if (score <= 89 && score >= 90)\n        return 1.0;\n    else if (score > 89)\n        return 0.0;\n}"}, "adapter_validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "target_modules": ["up_proj", "down_proj", "q_proj", "k_proj", "gate_proj", "v_proj", "o_proj"], "tensors": 504, "trainable_params": 29933568, "lora_b_trained": "252/252", "file_bytes": 119801528, "valid": true}}}

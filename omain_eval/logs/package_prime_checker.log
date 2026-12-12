@@ -1,0 +1,149 @@
+Job fd1e84a9 launched for prime_checker.exe
+
+[   0.0s]  1/12 native_analysis        running        Parsing headers, sections and symbols of prime_checker.exe...
+[   0.0s]  1/12 native_analysis        success        ELF/x86_64: 12 functions → 2 user routines kept, 7 CRT stubs stripped, 2 literals recovered.
+[   0.0s]  2/12 decompilation          running        Splitting basic blocks, building CFGs and emitting structured pseudo-C...
+[   0.0s]  2/12 decompilation          success        Recovered 18 basic blocks, 22 edges, 3 loop(s); 119 lines of pseudo-C.
+[   0.0s]  3/12 semantic_lifting       running        Dynamic analysis: deriving stdin test cases and recording the original binary's behaviour...
+[   0.0s]  3/12 semantic_lifting       running        Recorded 1 reference run(s). Lifting machine code to C with qwen2.5-coder:7b...
+[   7.0s]  3/12 semantic_lifting       success        Drafted 23 lines of C from 119 lines of pseudo-C.
+[   7.0s]  4/12 verification           running        Closed-loop gates on C: compile+link, string provenance, then stdout equivalence vs the original binary...
+[   7.1s]  4/12 verification           running        [C] attempt 1: warnings → reflection repair
+[   9.5s]  4/12 verification           running        [C] attempt 2: passed ✓
+[   9.5s]  4/12 verification           running        Translating the verified C into cpp, python...
+[  13.7s]  4/12 verification           running        [CPP] attempt 1: passed ✓
+[  13.7s]  4/12 verification           running        [PYTHON] attempt 1: passed ✓
+[  13.7s]  4/12 verification           success        C: ✓ compile / ✓ behaviour (2 att.), CPP: ✓ compile / ✓ behaviour (1 att.), PYTHON: ✓ compile / ✓ behaviour (1 att.)
+[  13.7s]  5/12 context_analysis       running        Understanding what the program does and recommending dataset topics...
+[  18.4s]  5/12 context_analysis       awaiting_input Checkpoint: choose dataset topics and add PDFs / URLs / searches.
+
+>>> Checkpoint: submitting PDF=nonexistent.pdf, URL, custom search, topic 'prime number algorithms'
+
+[  18.4s]  5/12 context_analysis       success        The program checks if a given number is prime and prints the result.
+[  18.4s]  6/12 knowledge_acquisition  running        Collecting knowledge from uploads, URLs and DuckDuckGo search...
+[  18.4s]  6/12 knowledge_acquisition  success        Acquired 1 source(s), 81 chars of knowledge.
+[  18.4s]  7/12 dataset_synthesis      running        Building grounded pairs from verified artifacts...
+[  18.5s]  7/12 dataset_synthesis      running        49 grounded pairs. Generating 16 code-analysis pairs...
+[  38.7s]  7/12 dataset_synthesis      running        Knowledge pairs 5/40
+[  41.9s]  7/12 dataset_synthesis      running        Knowledge pairs 10/40
+[  45.1s]  7/12 dataset_synthesis      running        Knowledge pairs 15/40
+[  48.8s]  7/12 dataset_synthesis      running        Knowledge pairs 20/40
+[  52.1s]  7/12 dataset_synthesis      running        Knowledge pairs 25/40
+[  54.7s]  7/12 dataset_synthesis      running        Knowledge pairs 30/40
+[  59.0s]  7/12 dataset_synthesis      running        Knowledge pairs 35/40
+[  63.1s]  7/12 dataset_synthesis      running        Knowledge pairs 40/40
+[  63.1s]  7/12 dataset_synthesis      success        Synthesized 105 raw pairs: 49 grounded, 16 code, 40 knowledge
+[  63.1s]  8/12 dataset_validation     running        Validating schema, removing empties/duplicates, measuring token lengths...
+[  63.1s]  8/12 dataset_validation     success        105/105 pairs kept (quality 100.0%), ~14,158 tokens.
+[  63.1s]  9/12 rag_indexing           running        Embedding (nomic-embed-text) and quantizing into a 4-bit Turbovec index...
+[  63.3s]  9/12 rag_indexing           success        Indexed 4 chunks · 8.0× smaller than FP32 · probe latency 18.16 ms.
+[  63.3s] 10/12 adaptive_training      running        Waiting for GPU, then Zero-OOM profiling for use-case “reverse engineering”...
+[  73.3s] 10/12 adaptive_training      running        Tier 2 · 8–12GB Balanced · NVIDIA GeForce RTX 4070 (11.17/11.59 GB free) → $HOME/omain_models/qwen2.5-3b-instruct, seq 2048, batch 2×4
+[  73.3s] 10/12 adaptive_training      running        sizing: {"time": 1796877576.7622318, "samples": 105, "effective_batch": 8, "epochs": 3, "max_steps": 42}
+[  77.4s] 10/12 adaptive_training      running        Loading $HOME/omain_models/qwen2.5-3b-instruct in 4-bit (first run downloads weights)...
+[  80.5s] 10/12 adaptive_training      running        Base model loaded in 3.1s
+[  84.7s] 10/12 adaptive_training      running        eval: {"time": 1796877588.1375425, "phase": "before", "loss": 1.5259}
+[  90.5s] 10/12 adaptive_training      running        Step 1/42 · loss 2.0793 · VRAM 3.65 GB
+[  91.2s] 10/12 adaptive_training      running        Step 2/42 · loss 2.1371 · VRAM 4.47 GB
+[  91.9s] 10/12 adaptive_training      running        Step 3/42 · loss 1.9714 · VRAM 4.47 GB
+[  92.4s] 10/12 adaptive_training      running        Step 4/42 · loss 2.001 · VRAM 4.47 GB
+[  93.2s] 10/12 adaptive_training      running        Step 5/42 · loss 1.4227 · VRAM 4.47 GB
+[  94.0s] 10/12 adaptive_training      running        Step 6/42 · loss 1.2873 · VRAM 4.47 GB
+[  94.8s] 10/12 adaptive_training      running        Step 7/42 · loss 1.233 · VRAM 4.47 GB
+[  95.2s] 10/12 adaptive_training      running        Step 8/42 · loss 1.6055 · VRAM 4.47 GB
+[  96.2s] 10/12 adaptive_training      running        Step 9/42 · loss 1.0735 · VRAM 4.47 GB
+[  96.9s] 10/12 adaptive_training      running        Step 10/42 · loss 0.9726 · VRAM 4.47 GB
+[  97.6s] 10/12 adaptive_training      running        Step 11/42 · loss 0.9038 · VRAM 4.47 GB
+[  98.5s] 10/12 adaptive_training      running        Step 12/42 · loss 0.8684 · VRAM 4.47 GB
+[  99.0s] 10/12 adaptive_training      running        Step 13/42 · loss 1.048 · VRAM 4.47 GB
+[  99.9s] 10/12 adaptive_training      running        Step 14/42 · loss 0.952 · VRAM 4.47 GB
+[ 100.5s] 10/12 adaptive_training      running        Step 15/42 · loss 0.8129 · VRAM 4.47 GB
+[ 101.3s] 10/12 adaptive_training      running        Step 16/42 · loss 0.8025 · VRAM 4.47 GB
+[ 102.1s] 10/12 adaptive_training      running        Step 17/42 · loss 0.6153 · VRAM 4.47 GB
+[ 102.8s] 10/12 adaptive_training      running        Step 18/42 · loss 0.6732 · VRAM 4.47 GB
+[ 103.4s] 10/12 adaptive_training      running        Step 19/42 · loss 0.5785 · VRAM 4.47 GB
+[ 104.3s] 10/12 adaptive_training      running        Step 20/42 · loss 0.4922 · VRAM 4.47 GB
+[ 105.0s] 10/12 adaptive_training      running        Step 21/42 · loss 0.555 · VRAM 4.47 GB
+[ 105.7s] 10/12 adaptive_training      running        Step 22/42 · loss 0.5732 · VRAM 4.47 GB
+[ 106.1s] 10/12 adaptive_training      running        Step 23/42 · loss 0.6545 · VRAM 4.47 GB
+[ 106.8s] 10/12 adaptive_training      running        Step 24/42 · loss 0.6351 · VRAM 4.47 GB
+[ 107.6s] 10/12 adaptive_training      running        Step 25/42 · loss 0.5561 · VRAM 4.47 GB
+[ 108.3s] 10/12 adaptive_training      running        Step 26/42 · loss 0.5597 · VRAM 4.47 GB
+[ 109.2s] 10/12 adaptive_training      running        Step 27/42 · loss 0.4196 · VRAM 4.47 GB
+[ 109.3s] 10/12 adaptive_training      running        Step 28/42 · loss 0.8232 · VRAM 4.47 GB
+[ 110.2s] 10/12 adaptive_training      running        Step 29/42 · loss 0.4725 · VRAM 4.5 GB
+[ 110.9s] 10/12 adaptive_training      running        Step 30/42 · loss 0.4049 · VRAM 4.5 GB
+[ 111.7s] 10/12 adaptive_training      running        Step 31/42 · loss 0.5356 · VRAM 4.5 GB
+[ 112.4s] 10/12 adaptive_training      running        Step 32/42 · loss 0.4874 · VRAM 4.5 GB
+[ 112.9s] 10/12 adaptive_training      running        Step 33/42 · loss 0.5031 · VRAM 4.5 GB
+[ 113.5s] 10/12 adaptive_training      running        Step 34/42 · loss 0.5668 · VRAM 4.5 GB
+[ 114.4s] 10/12 adaptive_training      running        Step 35/42 · loss 0.4287 · VRAM 4.5 GB
+[ 115.3s] 10/12 adaptive_training      running        Step 36/42 · loss 0.3698 · VRAM 4.5 GB
+[ 115.8s] 10/12 adaptive_training      running        Step 37/42 · loss 0.3822 · VRAM 4.5 GB
+[ 116.7s] 10/12 adaptive_training      running        Step 38/42 · loss 0.2311 · VRAM 4.5 GB
+[ 117.3s] 10/12 adaptive_training      running        Step 39/42 · loss 0.3387 · VRAM 4.5 GB
+[ 118.2s] 10/12 adaptive_training      running        Step 40/42 · loss 0.4309 · VRAM 4.5 GB
+[ 118.8s] 10/12 adaptive_training      running        Step 41/42 · loss 0.4964 · VRAM 4.5 GB
+[ 118.9s] 10/12 adaptive_training      running        Step 42/42 · loss 0.7699 · VRAM 4.5 GB
+[ 119.6s] 10/12 adaptive_training      running        adapter: {"time": 1796877623.0345345, "validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "/home/
+[ 120.6s] 10/12 adaptive_training      running        eval: {"time": 1796877624.0191865, "phase": "after", "loss": 0.4405}
+[ 123.7s] 10/12 adaptive_training      success        Trained 42 steps in 33.5s on $HOME/omain_models/qwen2.5-3b-instruct · peak VRAM 4.5 GB.
+[ 123.7s] 11/12 model_evaluation       running        Validating adapter tensors and comparing loss before/after training...
+[ 123.7s] 11/12 model_evaluation       success        Adapter valid (504 tensors, LoRA-B trained 252/252); loss 1.5259 → 0.4405 (71.1% better).
+[ 123.7s] 12/12 packaging              running        Assembling sources, tests, adapter, dataset, RAG and service into a ZIP...
+[ 127.7s] 12/12 packaging              completed      Package ready: prime_checker_augmented_software_package.zip (112.9 MB, 28 files) in 127.7s.
+
+=== Stage assertions (job fd1e84a9, 127.7s) ===
+  [32m✓[0m pipeline completed (error=None)
+  [32m✓[0m user functions recovered: ['main', 'is_prime']
+  [32m✓[0m CRT boilerplate stripped: 7
+  [32m✓[0m CFG: 18 blocks, 3 loops
+  [32m✓[0m reference runs recorded: 1
+  [32m✓[0m c: compiles + links (2 attempts, 0 warnings)
+  [32m✓[0m c: stdout identical to original binary on 1 input(s)
+  [32m✓[0m c: zero register leaks
+  [32m✓[0m cpp: compiles + links (1 attempts, 0 warnings)
+  [32m✓[0m cpp: stdout identical to original binary on 1 input(s)
+  [32m✓[0m cpp: zero register leaks
+  [32m✓[0m python: compiles + links (1 attempts, 0 warnings)
+  [32m✓[0m python: stdout identical to original binary on 1 input(s)
+  [32m✓[0m python: zero register leaks
+  [32m✓[0m context: The program checks if a given number is prime and prints the result....
+  [31m✗[0m PDF upload parsed ([])
+  [31m✗[0m web knowledge acquired: ['text']
+  [32m✓[0m dataset: 105/105 clean pairs, by source {'grounded': 49, 'code': 16, 'knowledge': 40}
+  [32m✓[0m dataset mixes grounded + knowledge pairs
+  [32m✓[0m turbovec index: 4 chunks, 8.0x
+  [32m✓[0m RAG query hit: {'kind': 'knowledge', 'origin': 'pasted text', 'type': 'text', 'chunk': 1, 'total_chunks': 1}
+  [32m✓[0m real QLoRA training on $HOME/omain_models/qwen2.5-3b-instruct (Tier 2 · 8–12GB Balanced)
+  [32m✓[0m adapter valid: 504 tensors, 119.8 MB, LoRA-B 252/252
+  [32m✓[0m loss improved 1.5259 -> 0.4405
+  [32m✓[0m adapter inference endpoint: {'response': 'This program reads integers from stdin and prints them to stdout in reverse order.', 'load_seconds': 3.3, 'generate_seconds': 0.8, 'new_tokens': 1
+  [32m✓[0m package download: 112.9 MB
+
+=== Final software package ===
+  [32m✓[0m package contains README.md
+  [32m✓[0m package contains src/Makefile
+  [32m✓[0m package contains tests/cases.json
+  [32m✓[0m package contains ai_model/adapter_model.safetensors
+  [32m✓[0m package contains ai_model/adapter_config.json
+  [32m✓[0m package contains dataset/training_dataset.jsonl
+  [32m✓[0m package contains rag/knowledge.jsonl
+  [32m✓[0m package contains rag/vectors.npy
+  [32m✓[0m package contains service/api_server.py
+  [32m✓[0m package contains docs/VERIFICATION_REPORT.json
+    gcc -Wall -Wextra -std=c99 -O2 -o prime_checker_c prime_checker.c -lm
+    g++ -Wall -Wextra -std=c++17 -O2 -o prime_checker_cpp prime_checker.cpp
+    python3 ../tests/test_equivalence.py --with-original
+    [PASS] c        stdin='' -> '29 is prime\n'
+    [PASS] cpp      stdin='' -> '29 is prime\n'
+    [PASS] python   stdin='' -> '29 is prime\n'
+    [PASS] original stdin='' -> '29 is prime\n'
+    ALL EQUIVALENT
+  [32m✓[0m `make test`: rebuilt C/C++/Python match the original binary
+  [32m✓[0m service /health: {'status': 'online', 'package': 'prime_checker', 'inference_backend': 'lora_adapter', 'knowledge_chunks': 4}
+  [32m✓[0m service /search top hit: pasted text
+  [32m✓[0m service /ask [lora_adapter]: "The program checks whether a given number is prime using the `is_prime` function. When run with stdin containing '85', it prints '29 is prime'. Therefore, a score of 85 corresponds to a letter grade o"
+    (package extracted at /tmp/omain_pkg_qnf6onw1)
+
+2 CHECK(S) FAILED: PDF upload parsed ([]); web knowledge acquired: ['text']

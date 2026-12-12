@@ -1,0 +1,22 @@
+{
+ "archived": {
+  "runs": 18,
+  "strict": 8,
+  "lenient": 11,
+  "by_language": {
+   "c": "4/6",
+   "cpp": "3/6",
+   "py": "1/6"
+  }
+ },
+ "omain": {
+  "runs": 6,
+  "strict": 5,
+  "lenient": 5,
+  "by_language": {
+   "c": "5/6",
+   "cpp": "0/0",
+   "py": "0/0"
+  }
+ }
+}

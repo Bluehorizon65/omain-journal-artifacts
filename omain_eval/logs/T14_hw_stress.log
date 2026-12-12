@@ -1,0 +1,22 @@
+cap_gb,method,guard,outcome,seconds,free_mb_seen,peak_mb
+4,capmem,off,SKIPPED (repo has no switch to disable the Zero-OOM guard),0,NA,NA
+4,capmem,on,ok,42,NA,3604
+4,ballast,off,SKIPPED (repo has no switch to disable the Zero-OOM guard),0,NA,NA
+4,ballast,on,ok,36,3220,11431
+6,capmem,off,SKIPPED (repo has no switch to disable the Zero-OOM guard),0,NA,NA
+6,capmem,on,ok,37,NA,4298
+6,ballast,off,SKIPPED (repo has no switch to disable the Zero-OOM guard),0,NA,NA
+6,ballast,on,ok,35,5268,9875
+8,capmem,off,SKIPPED (repo has no switch to disable the Zero-OOM guard),0,NA,NA
+8,capmem,on,ok,39,NA,5629
+8,ballast,off,SKIPPED (repo has no switch to disable the Zero-OOM guard),0,NA,NA
+8,ballast,on,ok,33,7423,9188
+10,capmem,off,SKIPPED (repo has no switch to disable the Zero-OOM guard),0,NA,NA
+10,capmem,on,ok,38,NA,7087
+10,ballast,off,SKIPPED (repo has no switch to disable the Zero-OOM guard),0,NA,NA
+10,ballast,on,ok,38,9471,8802
+12,capmem,off,SKIPPED (repo has no switch to disable the Zero-OOM guard),0,NA,NA
+12,capmem,on,ok,37,NA,8029
+12,ballast,off,SKIPPED (repo has no switch to disable the Zero-OOM guard),0,NA,NA
+12,ballast,on,ok,36,11523,8188
+0,cpu_only,on,simulated (no CUDA: no adapter),4,NA,NA

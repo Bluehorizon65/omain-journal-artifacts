@@ -1,0 +1,19 @@
+{
+ "omain_n": 653,
+ "omain_compiled": 382,
+ "ghidra_compiled": 460,
+ "omain_categories": {
+  "compile_error": 271,
+  "assert_fail": 266,
+  "crash": 84,
+  "pass": 32
+ },
+ "omain_compile_errors_too_many_arguments": 230,
+ "omain_self_verified": 561,
+ "ghidra_categories": {
+  "compile_error": 193,
+  "pass": 390,
+  "crash": 68,
+  "assert_fail": 2
+ }
+}

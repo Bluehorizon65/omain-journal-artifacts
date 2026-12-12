@@ -1,0 +1,45 @@
+W1210 11:14:40.280000 2328871 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 11:14:40.296000 2328871 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: xformers does not load with torch 2.14.1+cu130, using PyTorch attention (UNSLOTH_ENABLE_LOGGING=1 for the fix).
+🦥 Unsloth Zoo will now patch everything to make training faster!
+[train_seeded] seed=1234
+{"event": "profile", "time": 1796881482.9132013, "profile": {"gpu_detected": true, "gpu_name": "NVIDIA GeForce RTX 4070", "vram_gb": 11.59, "free_vram_gb": 11.1, "max_seq_length": 2048, "batch_size": 2, "gradient_accumulation_steps": 4, "optimizer": "adamw_8bit", "target_base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "profile_tier": "Tier 2 \u00b7 8\u201312GB Balanced", "guard_notes": []}}
+{"event": "sizing", "time": 1796881482.9135275, "samples": 20, "effective_batch": 8, "epochs": 1, "max_steps": 4}
+{"event": "log", "time": 1796881482.9135635, "message": "Loading $HOME/omain_models/qwen2.5-3b-instruct in 4-bit (first run downloads weights)..."}
+==((====))==  Unsloth 2026.11.13: Fast Qwen2 patching. Transformers: 5.17.0.
+   \\   /|    NVIDIA GeForce RTX 4070. Num GPUs = 1. Max memory: 11.588 GB. Platform: Linux.
+O^O/ \_/ \    Torch: 2.14.1+cu130. CUDA: 8.9. CUDA Toolkit: 13.0. Triton: 3.8.0
+\        /    Bfloat16 = TRUE. FA [Xformers = None. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   1%|          | 3/434 [00:00<00:16, 26.52it/s]Loading weights:  12%|█▏        | 53/434 [00:00<00:01, 287.75it/s]Loading weights:  26%|██▌       | 112/434 [00:00<00:00, 413.27it/s]Loading weights:  39%|███▉      | 171/434 [00:00<00:00, 475.17it/s]Loading weights:  52%|█████▏    | 224/434 [00:00<00:00, 493.92it/s]Loading weights:  64%|██████▍   | 279/434 [00:00<00:00, 503.58it/s]Loading weights:  76%|███████▌  | 330/434 [00:00<00:00, 499.59it/s]Loading weights:  89%|████████▉ | 387/434 [00:00<00:00, 516.98it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 471.64it/s]
+{"event": "log", "time": 1796881485.4289865, "message": "Base model loaded in 2.5s"}
+Unsloth 2026.11.13 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+Unsloth: compiling each transformer block as one region (Qwen2DecoderLayer).
+{"event": "eval", "time": 1796881490.8093486, "phase": "before", "loss": 0.8182}
+Unsloth: Tokenizing ["text"]:   0%|          | 0/20 [00:00<?, ? examples/s]Unsloth: Tokenizing ["text"]: 100%|██████████| 20/20 [00:00<00:00, 946.64 examples/s]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 20 | Num Epochs = 2 | Total steps = 4
+O^O/ \_/ \    Batch size per device = 2 | Gradient accumulation steps = 4
+\        /    Data Parallel GPUs = 1 | Total batch size (2 x 4 x 1) = 8
+ "-____-"     Trainable parameters = 29,933,568 of 3,115,872,256 (0.96% trained)
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:06<00:20,  6.77s/it]Unsloth: Will smartly offload gradients to save VRAM!
+Unsloth: gradient checkpointing skips the recompute of decoder layers whose activations fit in free VRAM (UNSLOTH_GC_KEEP_LAYERS = 0 turns this off).
+Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.
+{"event": "step", "time": 1796881499.5178146, "step": 1, "max_steps": 4, "loss": 0.7499, "lr": 0.0, "grad_norm": 0.8178868293762207, "vram_gb": 5.65}
+                                              25%|██▌       | 1/4 [00:06<00:20,  6.77s/it] 50%|█████     | 2/4 [00:09<00:09,  4.62s/it]{'loss': '0.7499', 'grad_norm': '0.8179', 'learning_rate': '0', 'epoch': '0.4'}
+{"event": "step", "time": 1796881502.6937313, "step": 2, "max_steps": 4, "loss": 0.7841, "lr": 0.0002, "grad_norm": 0.8447105288505554, "vram_gb": 6.97}
+                                              50%|█████     | 2/4 [00:09<00:09,  4.62s/it] 75%|███████▌  | 3/4 [00:11<00:03,  3.17s/it]{'loss': '0.7841', 'grad_norm': '0.8447', 'learning_rate': '0.0002', 'epoch': '0.8'}
+{"event": "step", "time": 1796881504.1122048, "step": 3, "max_steps": 4, "loss": 0.6226, "lr": 0.00013333333333333334, "grad_norm": 0.36242446303367615, "vram_gb": 6.97}
+                                              75%|███████▌  | 3/4 [00:11<00:03,  3.17s/it]100%|██████████| 4/4 [00:14<00:00,  3.29s/it]{'loss': '0.6226', 'grad_norm': '0.3624', 'learning_rate': '0.0001333', 'epoch': '1'}
+{"event": "step", "time": 1796881507.6066425, "step": 4, "max_steps": 4, "loss": 0.5822, "lr": 6.666666666666667e-05, "grad_norm": 0.2809392511844635, "vram_gb": 7.14}
+                                             100%|██████████| 4/4 [00:14<00:00,  3.29s/it]                                             100%|██████████| 4/4 [00:14<00:00,  3.29s/it]100%|██████████| 4/4 [00:14<00:00,  3.72s/it]
+Unsloth: Restored added_tokens_decoder metadata in omain_eval/work/train_hw/dynamic_lora_adapter/tokenizer_config.json.
+{'loss': '0.5822', 'grad_norm': '0.2809', 'learning_rate': '6.667e-05', 'epoch': '1.4'}
+{'train_runtime': '14.86', 'train_samples_per_second': '2.153', 'train_steps_per_second': '0.269', 'train_loss': '0.6847', 'epoch': '1.4'}
+{"event": "adapter", "time": 1796881508.499976, "validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "target_modules": ["gate_proj", "down_proj", "q_proj", "o_proj", "k_proj", "up_proj", "v_proj"], "tensors": 504, "trainable_params": 29933568, "lora_b_trained": "252/252", "file_bytes": 119801528, "valid": true}}
+{"event": "eval", "time": 1796881510.4468782, "phase": "after", "loss": 0.6365}
+Both `max_new_tokens` (=200) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+{"event": "result", "time": 1796881512.316655, "result": {"status": "completed", "mode": "unsloth_qlora", "profile": {"gpu_detected": true, "gpu_name": "NVIDIA GeForce RTX 4070", "vram_gb": 11.59, "free_vram_gb": 11.1, "max_seq_length": 2048, "batch_size": 2, "gradient_accumulation_steps": 4, "optimizer": "adamw_8bit", "target_base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "profile_tier": "Tier 2 \u00b7 8\u201312GB Balanced", "guard_notes": []}, "steps_trained": 4, "epochs": 1, "adapter_dir": "omain_eval/work/train_hw/dynamic_lora_adapter", "dataset_samples": 20, "train_seconds": 16.2, "train_loss": 0.6847, "peak_vram_gb": 7.14, "tokens_per_second": 1435.6, "eval": {"loss_before": 0.8182, "loss_after": 0.6365, "improvement_pct": 22.2, "sample_instruction": "Decompile this x86-64 function `letter_grade` into clean C.", "sample_expected": "char letter_grade(int score) {\n    if (score > 89) return 'A';\n    if (score > 79) return 'B';\n    if (score > 69) return 'C';\n    if (score > 59) return 'D';\n    return 'F';\n}", "sample_generated": "```C\nint letter_grade(int score) {\n    if (score <= 59)\n        return 41;\n    \n    if (score <= 49)\n        return 42;\n\n    if (score <= 45)\n        return 43;\n\n    if (score <= 31)\n        return 44;\n\n    return 46;\n}\n```\n\nThis code snippet represents the decompiled version of the provided assembly for the `letter_grade` function in C language. The original function takes one argument (`score`) and returns an integer value based on certain conditions. In the given assembly, it appears to be checking whether the passed score falls within specific ranges and returning corresponding grades as integers. \n\nThe logic implemented here matches the behavior described by the conditional jumps found in the provided assembly. Each comparison checks against a threshold value and assigns a grade accor"}, "adapter_validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "target_modules": ["gate_proj", "down_proj", "q_proj", "o_proj", "k_proj", "up_proj", "v_proj"], "tensors": 504, "trainable_params": 29933568, "lora_b_trained": "252/252", "file_bytes": 119801528, "valid": true}}}

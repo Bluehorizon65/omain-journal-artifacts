@@ -1,0 +1,149 @@
+Job 32aadc61 launched for bubble_sort.exe
+
+[   0.0s]  1/12 native_analysis        running        Parsing headers, sections and symbols of bubble_sort.exe...
+[   0.5s]  1/12 native_analysis        success        ELF/x86_64: 15 functions → 2 user routines kept, 7 CRT stubs stripped, 2 literals recovered.
+[   0.5s]  2/12 decompilation          running        Splitting basic blocks, building CFGs and emitting structured pseudo-C...
+[   0.5s]  2/12 decompilation          success        Recovered 15 basic blocks, 19 edges, 4 loop(s); 127 lines of pseudo-C.
+[   0.5s]  3/12 semantic_lifting       running        Dynamic analysis: deriving stdin test cases and recording the original binary's behaviour...
+[   0.5s]  3/12 semantic_lifting       running        Recorded 1 reference run(s). Lifting machine code to C with qwen2.5-coder:7b...
+[   8.3s]  3/12 semantic_lifting       success        Drafted 25 lines of C from 127 lines of pseudo-C.
+[   8.3s]  4/12 verification           running        Closed-loop gates on C: compile+link, string provenance, then stdout equivalence vs the original binary...
+[   8.3s]  4/12 verification           running        [C] attempt 1: passed ✓
+[   8.3s]  4/12 verification           running        Translating the verified C into cpp, python...
+[  13.1s]  4/12 verification           running        [CPP] attempt 1: warnings → reflection repair
+[  16.0s]  4/12 verification           running        [CPP] attempt 2: passed ✓
+[  16.0s]  4/12 verification           running        [PYTHON] attempt 1: passed ✓
+[  16.0s]  4/12 verification           success        C: ✓ compile / ✓ behaviour (1 att.), CPP: ✓ compile / ✓ behaviour (2 att.), PYTHON: ✓ compile / ✓ behaviour (1 att.)
+[  16.0s]  5/12 context_analysis       running        Understanding what the program does and recommending dataset topics...
+[  19.6s]  5/12 context_analysis       awaiting_input Checkpoint: choose dataset topics and add PDFs / URLs / searches.
+
+>>> Checkpoint: submitting PDF=nonexistent.pdf, URL, custom search, topic 'dataset topic'
+
+[  19.7s]  5/12 context_analysis       success        The program sorts an array of integers using the bubble sort algorithm and prints the sorted array.
+[  19.7s]  6/12 knowledge_acquisition  running        Collecting knowledge from uploads, URLs and DuckDuckGo search...
+[  19.7s]  6/12 knowledge_acquisition  success        Acquired 1 source(s), 81 chars of knowledge.
+[  19.7s]  7/12 dataset_synthesis      running        Building grounded pairs from verified artifacts...
+[  19.7s]  7/12 dataset_synthesis      running        49 grounded pairs. Generating 16 code-analysis pairs...
+[  38.6s]  7/12 dataset_synthesis      running        Knowledge pairs 5/40
+[  42.2s]  7/12 dataset_synthesis      running        Knowledge pairs 10/40
+[  46.5s]  7/12 dataset_synthesis      running        Knowledge pairs 15/40
+[  50.0s]  7/12 dataset_synthesis      running        Knowledge pairs 20/40
+[  52.9s]  7/12 dataset_synthesis      running        Knowledge pairs 25/40
+[  55.8s]  7/12 dataset_synthesis      running        Knowledge pairs 30/40
+[  59.8s]  7/12 dataset_synthesis      running        Knowledge pairs 35/40
+[  64.0s]  7/12 dataset_synthesis      running        Knowledge pairs 40/40
+[  64.0s]  7/12 dataset_synthesis      success        Synthesized 105 raw pairs: 49 grounded, 16 code, 40 knowledge
+[  64.0s]  8/12 dataset_validation     running        Validating schema, removing empties/duplicates, measuring token lengths...
+[  64.0s]  8/12 dataset_validation     success        105/105 pairs kept (quality 100.0%), ~17,145 tokens.
+[  64.0s]  9/12 rag_indexing           running        Embedding (nomic-embed-text) and quantizing into a 4-bit Turbovec index...
+[  64.2s]  9/12 rag_indexing           success        Indexed 4 chunks · 8.0× smaller than FP32 · probe latency 16.2 ms.
+[  64.2s] 10/12 adaptive_training      running        Waiting for GPU, then Zero-OOM profiling for use-case “general coding assistant”...
+[  74.2s] 10/12 adaptive_training      running        Tier 2 · 8–12GB Balanced · NVIDIA GeForce RTX 4070 (11.17/11.59 GB free) → $HOME/omain_models/qwen2.5-3b-instruct, seq 2048, batch 2×4
+[  74.2s] 10/12 adaptive_training      running        sizing: {"time": 1796877246.7883763, "samples": 105, "effective_batch": 8, "epochs": 3, "max_steps": 42}
+[  78.3s] 10/12 adaptive_training      running        Loading $HOME/omain_models/qwen2.5-3b-instruct in 4-bit (first run downloads weights)...
+[  81.0s] 10/12 adaptive_training      running        Base model loaded in 2.8s
+[  85.4s] 10/12 adaptive_training      running        eval: {"time": 1796877257.9743629, "phase": "before", "loss": 1.2015}
+[  91.5s] 10/12 adaptive_training      running        Step 1/42 · loss 1.5227 · VRAM 3.99 GB
+[  92.2s] 10/12 adaptive_training      running        Step 2/42 · loss 1.7796 · VRAM 4.86 GB
+[  93.1s] 10/12 adaptive_training      running        Step 3/42 · loss 1.6459 · VRAM 4.86 GB
+[  93.7s] 10/12 adaptive_training      running        Step 4/42 · loss 1.5618 · VRAM 4.86 GB
+[  94.6s] 10/12 adaptive_training      running        Step 5/42 · loss 1.1183 · VRAM 4.86 GB
+[  95.5s] 10/12 adaptive_training      running        Step 6/42 · loss 0.9269 · VRAM 5.02 GB
+[  96.6s] 10/12 adaptive_training      running        Step 7/42 · loss 0.8845 · VRAM 5.02 GB
+[  97.0s] 10/12 adaptive_training      running        Step 8/42 · loss 1.6361 · VRAM 5.02 GB
+[  98.2s] 10/12 adaptive_training      running        Step 9/42 · loss 0.7416 · VRAM 5.09 GB
+[  99.0s] 10/12 adaptive_training      running        Step 10/42 · loss 0.6846 · VRAM 5.09 GB
+[ 100.0s] 10/12 adaptive_training      running        Step 11/42 · loss 0.7979 · VRAM 5.38 GB
+[ 101.0s] 10/12 adaptive_training      running        Step 12/42 · loss 0.6141 · VRAM 5.38 GB
+[ 101.7s] 10/12 adaptive_training      running        Step 13/42 · loss 0.7899 · VRAM 5.38 GB
+[ 102.5s] 10/12 adaptive_training      running        Step 14/42 · loss 1.0831 · VRAM 5.38 GB
+[ 103.3s] 10/12 adaptive_training      running        Step 15/42 · loss 0.6205 · VRAM 5.38 GB
+[ 104.1s] 10/12 adaptive_training      running        Step 16/42 · loss 0.609 · VRAM 5.38 GB
+[ 105.1s] 10/12 adaptive_training      running        Step 17/42 · loss 0.4854 · VRAM 5.38 GB
+[ 106.0s] 10/12 adaptive_training      running        Step 18/42 · loss 0.5349 · VRAM 5.38 GB
+[ 106.6s] 10/12 adaptive_training      running        Step 19/42 · loss 0.4861 · VRAM 5.38 GB
+[ 107.7s] 10/12 adaptive_training      running        Step 20/42 · loss 0.2986 · VRAM 5.38 GB
+[ 108.5s] 10/12 adaptive_training      running        Step 21/42 · loss 0.3506 · VRAM 5.38 GB
+[ 109.4s] 10/12 adaptive_training      running        Step 22/42 · loss 0.4649 · VRAM 5.38 GB
+[ 109.9s] 10/12 adaptive_training      running        Step 23/42 · loss 0.5989 · VRAM 5.38 GB
+[ 110.7s] 10/12 adaptive_training      running        Step 24/42 · loss 0.4847 · VRAM 5.38 GB
+[ 111.7s] 10/12 adaptive_training      running        Step 25/42 · loss 0.5325 · VRAM 5.38 GB
+[ 112.5s] 10/12 adaptive_training      running        Step 26/42 · loss 0.4448 · VRAM 5.38 GB
+[ 113.6s] 10/12 adaptive_training      running        Step 27/42 · loss 0.2901 · VRAM 5.38 GB
+[ 113.7s] 10/12 adaptive_training      running        Step 28/42 · loss 0.4719 · VRAM 5.38 GB
+[ 114.8s] 10/12 adaptive_training      running        Step 29/42 · loss 0.2759 · VRAM 5.38 GB
+[ 115.6s] 10/12 adaptive_training      running        Step 30/42 · loss 0.3252 · VRAM 5.38 GB
+[ 116.6s] 10/12 adaptive_training      running        Step 31/42 · loss 0.3719 · VRAM 5.59 GB
+[ 117.4s] 10/12 adaptive_training      running        Step 32/42 · loss 0.3683 · VRAM 5.59 GB
+[ 118.1s] 10/12 adaptive_training      running        Step 33/42 · loss 0.4735 · VRAM 5.59 GB
+[ 118.7s] 10/12 adaptive_training      running        Step 34/42 · loss 0.4278 · VRAM 5.59 GB
+[ 119.8s] 10/12 adaptive_training      running        Step 35/42 · loss 0.3097 · VRAM 5.59 GB
+[ 120.9s] 10/12 adaptive_training      running        Step 36/42 · loss 0.2768 · VRAM 5.59 GB
+[ 121.6s] 10/12 adaptive_training      running        Step 37/42 · loss 0.3107 · VRAM 5.59 GB
+[ 122.6s] 10/12 adaptive_training      running        Step 38/42 · loss 0.1927 · VRAM 5.59 GB
+[ 123.3s] 10/12 adaptive_training      running        Step 39/42 · loss 0.3164 · VRAM 5.59 GB
+[ 124.4s] 10/12 adaptive_training      running        Step 40/42 · loss 0.3538 · VRAM 5.59 GB
+[ 125.0s] 10/12 adaptive_training      running        Step 41/42 · loss 0.3813 · VRAM 5.59 GB
+[ 125.1s] 10/12 adaptive_training      running        Step 42/42 · loss 0.9279 · VRAM 5.59 GB
+[ 125.9s] 10/12 adaptive_training      running        adapter: {"time": 1796877298.4757502, "validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "/home/
+[ 127.1s] 10/12 adaptive_training      running        eval: {"time": 1796877299.6852255, "phase": "after", "loss": 0.3263}
+[ 129.6s] 10/12 adaptive_training      success        Trained 42 steps in 39.1s on $HOME/omain_models/qwen2.5-3b-instruct · peak VRAM 5.59 GB.
+[ 129.6s] 11/12 model_evaluation       running        Validating adapter tensors and comparing loss before/after training...
+[ 129.6s] 11/12 model_evaluation       success        Adapter valid (504 tensors, LoRA-B trained 252/252); loss 1.2015 → 0.3263 (72.8% better).
+[ 129.6s] 12/12 packaging              running        Assembling sources, tests, adapter, dataset, RAG and service into a ZIP...
+[ 133.6s] 12/12 packaging              completed      Package ready: bubble_sort_augmented_software_package.zip (112.9 MB, 28 files) in 133.7s.
+
+=== Stage assertions (job 32aadc61, 133.7s) ===
+  [32m✓[0m pipeline completed (error=None)
+  [32m✓[0m user functions recovered: ['main', 'bubble_sort']
+  [32m✓[0m CRT boilerplate stripped: 7
+  [32m✓[0m CFG: 15 blocks, 4 loops
+  [32m✓[0m reference runs recorded: 1
+  [32m✓[0m c: compiles + links (1 attempts, 0 warnings)
+  [32m✓[0m c: stdout identical to original binary on 1 input(s)
+  [32m✓[0m c: zero register leaks
+  [32m✓[0m cpp: compiles + links (2 attempts, 0 warnings)
+  [32m✓[0m cpp: stdout identical to original binary on 1 input(s)
+  [32m✓[0m cpp: zero register leaks
+  [32m✓[0m python: compiles + links (1 attempts, 0 warnings)
+  [32m✓[0m python: stdout identical to original binary on 1 input(s)
+  [32m✓[0m python: zero register leaks
+  [32m✓[0m context: The program sorts an array of integers using the bubble sort algorithm and prints the sorted array....
+  [31m✗[0m PDF upload parsed ([])
+  [31m✗[0m web knowledge acquired: ['text']
+  [32m✓[0m dataset: 105/105 clean pairs, by source {'grounded': 49, 'code': 16, 'knowledge': 40}
+  [32m✓[0m dataset mixes grounded + knowledge pairs
+  [32m✓[0m turbovec index: 4 chunks, 8.0x
+  [32m✓[0m RAG query hit: {'kind': 'knowledge', 'origin': 'pasted text', 'type': 'text', 'chunk': 1, 'total_chunks': 1}
+  [32m✓[0m real QLoRA training on $HOME/omain_models/qwen2.5-3b-instruct (Tier 2 · 8–12GB Balanced)
+  [32m✓[0m adapter valid: 504 tensors, 119.8 MB, LoRA-B 252/252
+  [32m✓[0m loss improved 1.2015 -> 0.3263
+  [32m✓[0m adapter inference endpoint: {'response': 'Program reads in two integers and prints their sum.', 'load_seconds': 3.4, 'generate_seconds': 0.7, 'new_tokens': 11, 'mode': 'unsloth_lora', 'gpu
+  [32m✓[0m package download: 112.9 MB
+
+=== Final software package ===
+  [32m✓[0m package contains README.md
+  [32m✓[0m package contains src/Makefile
+  [32m✓[0m package contains tests/cases.json
+  [32m✓[0m package contains ai_model/adapter_model.safetensors
+  [32m✓[0m package contains ai_model/adapter_config.json
+  [32m✓[0m package contains dataset/training_dataset.jsonl
+  [32m✓[0m package contains rag/knowledge.jsonl
+  [32m✓[0m package contains rag/vectors.npy
+  [32m✓[0m package contains service/api_server.py
+  [32m✓[0m package contains docs/VERIFICATION_REPORT.json
+    gcc -Wall -Wextra -std=c99 -O2 -o bubble_sort_c bubble_sort.c -lm
+    g++ -Wall -Wextra -std=c++17 -O2 -o bubble_sort_cpp bubble_sort.cpp
+    python3 ../tests/test_equivalence.py --with-original
+    [PASS] c        stdin='' -> 'Sorted array:\n11 12 22 25 34 64 90 \n'
+    [PASS] cpp      stdin='' -> 'Sorted array:\n11 12 22 25 34 64 90 \n'
+    [PASS] python   stdin='' -> 'Sorted array:\n11 12 22 25 34 64 90 \n'
+    [PASS] original stdin='' -> 'Sorted array:\n11 12 22 25 34 64 90 \n'
+    ALL EQUIVALENT
+  [32m✓[0m `make test`: rebuilt C/C++/Python match the original binary
+  [32m✓[0m service /health: {'status': 'online', 'package': 'bubble_sort', 'inference_backend': 'lora_adapter', 'knowledge_chunks': 4}
+  [32m✓[0m service /search top hit: pasted text
+  [32m✓[0m service /ask [lora_adapter]: 'A score of 85 corresponds to a grade of A-.'
+    (package extracted at /tmp/omain_pkg_5ak2_gpw)
+
+2 CHECK(S) FAILED: PDF upload parsed ([]); web knowledge acquired: ['text']

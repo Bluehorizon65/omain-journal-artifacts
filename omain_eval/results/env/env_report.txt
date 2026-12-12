@@ -1,0 +1,110 @@
+== date
+Monday 07 December 2026 02:38:24 PM IST
+== os
+Linux host 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+== cpu/ram
+CPU(s):                                  28
+Model name:                              Intel(R) Core(TM) i7-14700
+CPU(s) scaling MHz:                      48%
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       8.1Gi       861Mi       286Mi       7.0Gi       7.3Gi
+Swap:             0B          0B          0B
+== disk
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  235G  195G   28G  88% /
+== gpu
+name, driver_version, memory.total [MiB], memory.used [MiB]
+NVIDIA GeForce RTX 4070, 595.112.07, 12282 MiB, 564 MiB
+== tools
+gcc: /usr/bin/gcc
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+clang: /usr/bin/clang
+Ubuntu clang version 18.1.3 (1ubuntu1)
+objdump: /usr/bin/objdump
+GNU objdump (GNU Binutils for Ubuntu) 2.42
+java: /usr/bin/java
+openjdk 17.0.21.1 2026-11-17
+python3: $HOME/Documents/tripsnap/venv/bin/python3
+Python 3.12.3
+pip: $HOME/Documents/tripsnap/venv/bin/pip
+pip 24.0 from $HOME/Documents/tripsnap/venv/lib/python3.12/site-packages/pip (python 3.12)
+git: /usr/bin/git
+git version 2.43.0
+make: /usr/bin/make
+GNU Make 4.3
+ollama: /usr/local/bin/ollama
+ollama version is 0.31.1
+nvcc: MISSING
+ctags: MISSING
+== python pkgs
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+torch MISSING ModuleNotFoundError
+transformers 5.23.0
+bitsandbytes MISSING ModuleNotFoundError
+peft MISSING ModuleNotFoundError
+datasets MISSING ModuleNotFoundError
+unsloth MISSING ModuleNotFoundError
+scipy MISSING ModuleNotFoundError
+numpy 2.5.5
+matplotlib MISSING ModuleNotFoundError
+pandas MISSING ModuleNotFoundError
+faiss MISSING ModuleNotFoundError
+sentence_transformers MISSING ModuleNotFoundError
+fastapi 0.163.1
+lief MISSING ModuleNotFoundError
+capstone MISSING ModuleNotFoundError
+huggingface_hub 1.33.0
+== repo
+efffb7c latest
+e8c72bd updates
+82de992 latest
+3c99741 graphs and report data for decompiler engine
+2bbf50f Initial commit: Unified AI Decompiler MLOps platform
+backend
+build_report_pdf.py
+data
+decompiler
+decompiler_phase1_scratchdata
+demo_project
+docker-compose.yml
+env
+frontend
+FULL_PROJECT_STRUCTURE_REPORT.md
+generate_phase1_ieee_graphs.py
+graphs
+omain_eval
+omain_eval.zip
+journal
+journal (2)
+journal_artifact_study.docx
+journal_artifact_study.pdf
+journal_clean.html
+journal_clean.pdf
+journal_evidence_revision.pdf
+journal_final.pdf
+journal_with_supplement.pdf
+journal_with_zenodo.pdf
+journal.zip
+OMAIN_BOT_README.md
+Omain_manuscript_revised.pdf
+Omain_manuscript_revised.pdf.tmp
+omain-reviewer-materials.zip
+phase1_engine
+phase2_engine
+PROJECT_DOCUMENTATION.md
+README.md
+reference_verification.md
+requirements.txt
+retrieval_evidence
+reviewer_package
+run_app.sh
+sample_binaries
+test_end_to_end.py
+tmlr
+tools
+unsloth_compiled_cache
+videos
+workspace

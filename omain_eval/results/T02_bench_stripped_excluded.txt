@@ -1,0 +1,3 @@
+0079_O1	orig_test_fail
+0079_O2	orig_test_fail
+0079_O3	orig_test_fail

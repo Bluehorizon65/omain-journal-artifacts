@@ -1,0 +1,461 @@
+{
+ "summary": {
+  "n": 20,
+  "original_pass": 20,
+  "broken_compile_fail": 20,
+  "broken_runtime_fail": 20,
+  "ref_identical_strict": true,
+  "ref_identical_lenient": true,
+  "ref_stderr_differs_strict": false,
+  "ref_stderr_differs_lenient": true,
+  "ref_stdout_differs_strict": false,
+  "ref_stdout_differs_lenient": false,
+  "SELFTEST": "PASS"
+ },
+ "samples": [
+  {
+   "id": "0113_O2",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpan8jp4ji/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0029_O3",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpwaeby_nn/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0001_O3",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpxibrak2p/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0023_O0",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmp58_458kp/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0149_O3",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpikua4kwq/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0008_O3",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmp1t1nzixf/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0021_O1",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpmmjpb3nx/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0025_O0",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmperjcedf6/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0091_O2",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpfpf5ufp7/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0060_O2",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpmb9o18qf/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0004_O1",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpmk_75h9i/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0007_O3",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpovoovw9d/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0004_O0",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmp2xti3ouz/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0089_O1",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpva212oe2/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0160_O1",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpw7dwegno/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0124_O2",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpoqyq11xt/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0158_O1",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpduw62it2/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0119_O1",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpxvzh4u3a/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0038_O0",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpksjybfni/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  },
+  {
+   "id": "0023_O1",
+   "original": {
+    "compiled": true,
+    "passed": true,
+    "rc": "0",
+    "category": "pass"
+   },
+   "broken_compile": {
+    "compiled": false,
+    "passed": false,
+    "err": "/tmp/tmpf1p3mzeb/c.c:11:12: error: expected declaration specifiers or \u2018...\u2019 before \u2018{\u2019 token\n   11 | int func0( {\n      |            ^\n",
+    "category": "compile_error"
+   },
+   "broken_runtime": {
+    "compiled": true,
+    "passed": false,
+    "rc": "-6",
+    "category": "assert_fail"
+   }
+  }
+ ],
+ "ref_mode": {
+  "identical": {
+   "compiled": true,
+   "passed": true,
+   "lenient": true,
+   "rc": "3",
+   "category": "pass"
+  },
+  "stderr_differs": {
+   "compiled": true,
+   "passed": false,
+   "lenient": true,
+   "rc": "3",
+   "category": "wrong_stderr_only"
+  },
+  "stdout_differs": {
+   "compiled": true,
+   "passed": false,
+   "lenient": false,
+   "rc": "3",
+   "category": "wrong_stdout"
+  }
+ },
+ "seed": 1234
+}

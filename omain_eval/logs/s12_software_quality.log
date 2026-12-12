@@ -1,0 +1,60 @@
+## Size
+  401456 total
+## Files present
+- README.md: yes
+- LICENSE: MISSING
+- CITATION.cff: MISSING
+- requirements.txt: yes
+- requirements.lock: MISSING
+- pyproject.toml: MISSING
+- Dockerfile: MISSING
+- Makefile: MISSING
+- CHANGELOG.md: MISSING
+## Tests
+INTERNALERROR>     return list(collector.collect())
+INTERNALERROR>                 ^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "$REPO/omain_eval/.venv/lib/python3.12/site-packages/_pytest/python.py", line 584, in collect
+INTERNALERROR>     self._register_setup_module_fixture()
+INTERNALERROR>   File "$REPO/omain_eval/.venv/lib/python3.12/site-packages/_pytest/python.py", line 597, in _register_setup_module_fixture
+INTERNALERROR>     self.obj, ("setUpModule", "setup_module")
+INTERNALERROR>     ^^^^^^^^
+INTERNALERROR>   File "$REPO/omain_eval/.venv/lib/python3.12/site-packages/_pytest/python.py", line 310, in objmainloop: caught unexpected SystemExit!
+
+INTERNALERROR>     self._obj = obj = self._getobj()
+INTERNALERROR>                       ^^^^^^^^^^^^^^
+INTERNALERROR>   File "$REPO/omain_eval/.venv/lib/python3.12/site-packages/_pytest/python.py", line 581, in _getobj
+INTERNALERROR>     return importtestmodule(self.path, self.config)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "$REPO/omain_eval/.venv/lib/python3.12/site-packages/_pytest/python.py", line 528, in importtestmodule
+INTERNALERROR>     mod = import_path(
+INTERNALERROR>           ^^^^^^^^^^^^
+INTERNALERROR>   File "$REPO/omain_eval/.venv/lib/python3.12/site-packages/_pytest/pathlib.py", line 640, in import_path
+INTERNALERROR>     importlib.import_module(module_name)
+INTERNALERROR>   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+INTERNALERROR>     return _bootstrap._gcd_import(name[level:], package, level)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+INTERNALERROR>   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+INTERNALERROR>   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+INTERNALERROR>   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+INTERNALERROR>   File "$REPO/omain_eval/.venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 185, in exec_module
+INTERNALERROR>     exec(co, module.__dict__)
+INTERNALERROR>   File "$REPO/data/corpus_src/linux/tools/testing/selftests/devices/probe/test_discoverable_devices.py", line 333, in <module>
+INTERNALERROR>     args = parser.parse_args()
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/usr/lib/python3.12/argparse.py", line 1911, in parse_args
+INTERNALERROR>     self.error(msg % ' '.join(argv))
+INTERNALERROR>   File "/usr/lib/python3.12/argparse.py", line 2677, in error
+INTERNALERROR>     self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+INTERNALERROR>   File "/usr/lib/python3.12/argparse.py", line 2664, in exit
+INTERNALERROR>     _sys.exit(status)
+INTERNALERROR> SystemExit: 2
+
+1 warning, 4 errors in 13.57s
+## Clean install test (fresh venv, no GPU packages assumed)
+clean install SKIPPED: 30 GB free, needs ~15 GB above the 20 GB floor
+## Lint
+$REPO/omain_eval/.venv/bin/python: No module named ruff
+$REPO/omain_eval/.venv/bin/python: No module named flake8
+## Entry points / CLI help
+## Hardware requirements measured (from results/training_runs.csv, hwcap.csv)

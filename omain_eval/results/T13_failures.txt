@@ -1,0 +1,2 @@
+zs_Qwen2.5-0.5B-Instruct failed
+zs_Qwen2.5-0.5B-Instruct: completed 2026-12-09 after fix F1 (D28); 653/653 scored, first 202 identical to the killed run

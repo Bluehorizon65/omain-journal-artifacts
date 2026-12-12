@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use these data or scripts, please cite this deposit."
+title: "Omain executable benchmark and replay data"
+version: 3.0.0
+license: CC-BY-4.0
+repository-code: "https://github.com/Bluehorizon65/omain-journal-artifacts"
+doi: 10.5281/zenodo.24824295
+authors:
+  - family-names: Raihan
+    given-names: Hisham
+  - family-names: Barjo
+    given-names: Enem
+  - family-names: Venkatesan
+    given-names: R.

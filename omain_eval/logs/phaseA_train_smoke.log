@@ -1,0 +1,59 @@
+W1207 14:53:26.037000 160280 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 14:53:26.059000 160280 $HOME/Desktop/project_new/finalyear/env/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: xformers does not load with torch 2.14.1+cu130, using PyTorch attention (UNSLOTH_ENABLE_LOGGING=1 for the fix).
+🦥 Unsloth Zoo will now patch everything to make training faster!
+[train_seeded] seed=1234
+{"event": "profile", "time": 1796635413.3962376, "profile": {"gpu_detected": true, "gpu_name": "NVIDIA GeForce RTX 4070", "vram_gb": 11.59, "free_vram_gb": 11.05, "max_seq_length": 2048, "batch_size": 2, "gradient_accumulation_steps": 4, "optimizer": "adamw_8bit", "target_base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "profile_tier": "Tier 2 \u00b7 8\u201312GB Balanced", "guard_notes": ["Unloaded Ollama models to free VRAM: qwen2.5-coder:7b"]}}
+{"event": "sizing", "time": 1796635413.4047842, "samples": 95, "effective_batch": 8, "epochs": 1, "max_steps": 12}
+{"event": "log", "time": 1796635413.4048326, "message": "Loading $HOME/omain_models/qwen2.5-3b-instruct in 4-bit (first run downloads weights)..."}
+==((====))==  Unsloth 2026.11.13: Fast Qwen2 patching. Transformers: 5.17.0.
+   \\   /|    NVIDIA GeForce RTX 4070. Num GPUs = 1. Max memory: 11.588 GB. Platform: Linux.
+O^O/ \_/ \    Torch: 2.14.1+cu130. CUDA: 8.9. CUDA Toolkit: 13.0. Triton: 3.8.0
+\        /    Bfloat16 = TRUE. FA [Xformers = None. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+{"event": "log", "time": 1796635418.3058457, "message": "Base model loaded in 4.9s"}
+Unsloth 2026.11.13 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+Unsloth: compiling each transformer block as one region (Qwen2DecoderLayer).
+{"event": "eval", "time": 1796635423.9989994, "phase": "before", "loss": 0.8182}
+Unsloth: Tokenizing ["text"]:   0%|          | 0/95 [00:00<?, ? examples/s]Unsloth: Tokenizing ["text"]: 100%|██████████| 95/95 [00:00<00:00, 1489.45 examples/s]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 95 | Num Epochs = 1 | Total steps = 12
+O^O/ \_/ \    Batch size per device = 2 | Gradient accumulation steps = 4
+\        /    Data Parallel GPUs = 1 | Total batch size (2 x 4 x 1) = 8
+ "-____-"     Trainable parameters = 29,933,568 of 3,115,872,256 (0.96% trained)
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:11<02:10, 11.86s/it]Unsloth: Will smartly offload gradients to save VRAM!
+Unsloth: gradient checkpointing skips the recompute of decoder layers whose activations fit in free VRAM (UNSLOTH_GC_KEEP_LAYERS = 0 turns this off).
+{"event": "step", "time": 1796635437.9840832, "step": 1, "max_steps": 12, "loss": 0.9878, "lr": 0.0, "grad_norm": 1.49937903881073, "vram_gb": 5.06}
+                                                8%|▊         | 1/12 [00:11<02:10, 11.86s/it] 17%|█▋        | 2/12 [00:13<00:59,  5.95s/it]{'loss': '0.9878', 'grad_norm': '1.499', 'learning_rate': '0', 'epoch': '0.08333'}
+{"event": "step", "time": 1796635439.849982, "step": 2, "max_steps": 12, "loss": 0.9384, "lr": 0.0002, "grad_norm": 1.2498579025268555, "vram_gb": 7.02}
+                                               17%|█▋        | 2/12 [00:13<00:59,  5.95s/it] 25%|██▌       | 3/12 [00:15<00:34,  3.89s/it]{'loss': '0.9384', 'grad_norm': '1.25', 'learning_rate': '0.0002', 'epoch': '0.1667'}
+{"event": "step", "time": 1796635441.2526143, "step": 3, "max_steps": 12, "loss": 0.7915, "lr": 0.00018181818181818183, "grad_norm": 0.6489958167076111, "vram_gb": 7.02}
+                                               25%|██▌       | 3/12 [00:15<00:34,  3.89s/it] 33%|███▎      | 4/12 [00:16<00:24,  3.05s/it]{'loss': '0.7915', 'grad_norm': '0.649', 'learning_rate': '0.0001818', 'epoch': '0.25'}
+{"event": "step", "time": 1796635443.034373, "step": 4, "max_steps": 12, "loss": 0.6833, "lr": 0.00016363636363636366, "grad_norm": 0.468721479177475, "vram_gb": 7.02}
+                                               33%|███▎      | 4/12 [00:16<00:24,  3.05s/it] 42%|████▏     | 5/12 [00:18<00:18,  2.71s/it]{'loss': '0.6833', 'grad_norm': '0.4687', 'learning_rate': '0.0001636', 'epoch': '0.3333'}
+{"event": "step", "time": 1796635445.1316545, "step": 5, "max_steps": 12, "loss": 0.5919, "lr": 0.00014545454545454546, "grad_norm": 0.34640493988990784, "vram_gb": 7.02}
+                                               42%|████▏     | 5/12 [00:19<00:18,  2.71s/it] 50%|█████     | 6/12 [00:20<00:13,  2.33s/it]{'loss': '0.5919', 'grad_norm': '0.3464', 'learning_rate': '0.0001455', 'epoch': '0.4167'}
+{"event": "step", "time": 1796635446.7353134, "step": 6, "max_steps": 12, "loss": 0.682, "lr": 0.00012727272727272728, "grad_norm": 0.3194001019001007, "vram_gb": 7.13}
+                                               50%|█████     | 6/12 [00:20<00:13,  2.33s/it] 58%|█████▊    | 7/12 [00:23<00:12,  2.49s/it]{'loss': '0.682', 'grad_norm': '0.3194', 'learning_rate': '0.0001273', 'epoch': '0.5'}
+{"event": "step", "time": 1796635449.5635579, "step": 7, "max_steps": 12, "loss": 0.5513, "lr": 0.00010909090909090909, "grad_norm": 0.21112287044525146, "vram_gb": 7.13}
+                                               58%|█████▊    | 7/12 [00:23<00:12,  2.49s/it] 67%|██████▋   | 8/12 [00:24<00:08,  2.13s/it]{'loss': '0.5513', 'grad_norm': '0.2111', 'learning_rate': '0.0001091', 'epoch': '0.5833'}
+{"event": "step", "time": 1796635450.9084225, "step": 8, "max_steps": 12, "loss": 0.6872, "lr": 9.090909090909092e-05, "grad_norm": 0.36434391140937805, "vram_gb": 7.13}
+                                               67%|██████▋   | 8/12 [00:24<00:08,  2.13s/it] 75%|███████▌  | 9/12 [00:26<00:06,  2.02s/it]{'loss': '0.6872', 'grad_norm': '0.3643', 'learning_rate': '9.091e-05', 'epoch': '0.6667'}
+{"event": "step", "time": 1796635452.6992629, "step": 9, "max_steps": 12, "loss": 0.5457, "lr": 7.272727272727273e-05, "grad_norm": 0.24773667752742767, "vram_gb": 7.13}
+                                               75%|███████▌  | 9/12 [00:26<00:06,  2.02s/it] 83%|████████▎ | 10/12 [00:27<00:03,  1.84s/it]{'loss': '0.5457', 'grad_norm': '0.2477', 'learning_rate': '7.273e-05', 'epoch': '0.75'}
+{"event": "step", "time": 1796635454.1043527, "step": 10, "max_steps": 12, "loss": 0.6045, "lr": 5.4545454545454546e-05, "grad_norm": 0.3011702299118042, "vram_gb": 7.13}
+                                                83%|████████▎ | 10/12 [00:27<00:03,  1.84s/it] 92%|█████████▏| 11/12 [00:29<00:01,  1.80s/it]{'loss': '0.6045', 'grad_norm': '0.3012', 'learning_rate': '5.455e-05', 'epoch': '0.8333'}
+{"event": "step", "time": 1796635455.852718, "step": 11, "max_steps": 12, "loss": 0.549, "lr": 3.6363636363636364e-05, "grad_norm": 0.2570269703865051, "vram_gb": 7.13}
+                                                92%|█████████▏| 11/12 [00:29<00:01,  1.80s/it]100%|██████████| 12/12 [00:34<00:00,  2.61s/it]{'loss': '0.549', 'grad_norm': '0.257', 'learning_rate': '3.636e-05', 'epoch': '0.9167'}
+{"event": "step", "time": 1796635460.2588882, "step": 12, "max_steps": 12, "loss": 0.6223, "lr": 1.8181818181818182e-05, "grad_norm": 0.30376937985420227, "vram_gb": 7.13}
+                                               100%|██████████| 12/12 [00:34<00:00,  2.61s/it]                                               100%|██████████| 12/12 [00:34<00:00,  2.61s/it]100%|██████████| 12/12 [00:34<00:00,  2.84s/it]
+Unsloth: Restored added_tokens_decoder metadata in omain_eval/work/train_seedphaseA/dynamic_lora_adapter/tokenizer_config.json.
+{'loss': '0.6223', 'grad_norm': '0.3038', 'learning_rate': '1.818e-05', 'epoch': '1'}
+{'train_runtime': '34.14', 'train_samples_per_second': '2.812', 'train_steps_per_second': '0.352', 'train_loss': '0.6862', 'epoch': '1'}
+{"event": "adapter", "time": 1796635461.1453636, "validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "target_modules": ["o_proj", "down_proj", "gate_proj", "k_proj", "q_proj", "up_proj", "v_proj"], "tensors": 504, "trainable_params": 29933568, "lora_b_trained": "252/252", "file_bytes": 119801528, "valid": true}}
+{"event": "eval", "time": 1796635463.071619, "phase": "after", "loss": 0.5226}
+Both `max_new_tokens` (=200) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+{"event": "result", "time": 1796635464.4701483, "result": {"status": "completed", "mode": "unsloth_qlora", "profile": {"gpu_detected": true, "gpu_name": "NVIDIA GeForce RTX 4070", "vram_gb": 11.59, "free_vram_gb": 11.05, "max_seq_length": 2048, "batch_size": 2, "gradient_accumulation_steps": 4, "optimizer": "adamw_8bit", "target_base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "profile_tier": "Tier 2 \u00b7 8\u201312GB Balanced", "guard_notes": ["Unloaded Ollama models to free VRAM: qwen2.5-coder:7b"]}, "steps_trained": 12, "epochs": 1, "adapter_dir": "omain_eval/work/train_seedphaseA/dynamic_lora_adapter", "dataset_samples": 95, "train_seconds": 35.7, "train_loss": 0.6862, "peak_vram_gb": 7.13, "tokens_per_second": 1785.8, "eval": {"loss_before": 0.8182, "loss_after": 0.5226, "improvement_pct": 36.1, "sample_instruction": "Decompile this x86-64 function `letter_grade` into clean C.", "sample_expected": "char letter_grade(int score) {\n    if (score > 89) return 'A';\n    if (score > 79) return 'B';\n    if (score > 69) return 'C';\n    if (score > 59) return 'D';\n    return 'F';\n}", "sample_generated": "```\nint letter_grade(int grade) {\n    if (grade <= 59)\n        return 41;\n    else if (grade <= 60 && grade >= 61)\n        return 42;\n    else if (grade <= 62 && grade >= 63)\n        return 43;\n    else if (grade <= 65 && grade >= 66)\n        return 44;\n    else if (grade <= 67 && grade >= 68)\n        return 45;\n    else if (grade <= 69 && grade >= 70)\n        return 46;\n}\n```"}, "adapter_validation": {"config_present": true, "weights_present": true, "r": 16, "lora_alpha": 16, "base_model": "$HOME/omain_models/qwen2.5-3b-instruct", "target_modules": ["o_proj", "down_proj", "gate_proj", "k_proj", "q_proj", "up_proj", "v_proj"], "tensors": 504, "trainable_params": 29933568, "lora_b_trained": "252/252", "file_bytes": 119801528, "valid": true}}}
